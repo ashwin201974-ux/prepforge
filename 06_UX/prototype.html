@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrepForge — Learning Diagnostic (Prototype)</title>
+<style>
+  :root{
+    --bg:#0f1220; --card:#171b2e; --ink:#e8ebf5; --muted:#9aa3c0;
+    --line:#2a3050; --brand:#5b7cfa; --brand2:#7c5bfa; --ok:#36c98d;
+    --warn:#f5a623; --bad:#ff6b6b; --chip:#222844;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 18px 64px;min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center}
+  .hidden{display:none !important}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;margin-bottom:8px}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+  .tag{color:var(--muted);font-size:13px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  h1{font-size:30px;line-height:1.15;margin:.2em 0 .3em}
+  h2{font-size:22px;margin:.2em 0 .4em}
+  p{color:var(--muted)}
+  .pill{display:inline-block;background:var(--chip);border:1px solid var(--line);
+    color:var(--ink);font-size:13px;padding:5px 12px;border-radius:999px;margin:4px 6px 0 0}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;
+    font-size:16px;font-weight:700;padding:14px 22px;border-radius:12px;cursor:pointer;
+    width:100%;margin-top:18px;transition:transform .06s ease,filter .2s ease}
+  .cta:hover{filter:brightness(1.07)} .cta:active{transform:translateY(1px)}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .expect{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .expect div{flex:1;min-width:140px;background:var(--chip);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px}
+  .expect b{display:block;font-size:18px;color:var(--ink)}
+  .expect span{font-size:12.5px;color:var(--muted)}
+  /* progress */
+  .prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .bar{flex:1;height:8px;background:var(--chip);border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));
+    transition:width .35s ease}
+  .pcount{font-size:13px;color:var(--muted);white-space:nowrap}
+  .qstyle{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .qtext{font-size:19px;line-height:1.45;margin:6px 0 18px}
+  .opt{display:block;width:100%;text-align:left;background:var(--chip);border:1px solid var(--line);
+    color:var(--ink);padding:14px 16px;border-radius:12px;margin:10px 0;cursor:pointer;font-size:15.5px;
+    transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#3a4170}
+  .opt.sel{background:rgba(91,124,250,.18);border-color:var(--brand)}
+  .opt .k{display:inline-block;width:24px;font-weight:800;color:var(--brand)}
+  .conf{margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
+  .conf .lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .crow{display:flex;gap:8px;flex-wrap:wrap}
+  .cbtn{flex:1;min-width:120px;background:var(--chip);border:1px solid var(--line);color:var(--ink);
+    padding:10px;border-radius:10px;cursor:pointer;font-size:14px}
+  .cbtn.sel{border-color:var(--brand2);background:rgba(124,91,250,.18)}
+  .meta{margin-top:14px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+  /* result */
+  .score{display:flex;align-items:center;gap:18px;margin:6px 0 18px}
+  .ring{--p:0;width:104px;height:104px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--chip) 0);
+    display:flex;align-items:center;justify-content:center;position:relative}
+  .ring::before{content:"";position:absolute;inset:9px;background:var(--card);border-radius:50%}
+  .ring b{position:relative;font-size:26px}
+  .ring small{position:relative;font-size:11px;color:var(--muted);display:block;text-align:center}
+  .exp{font-size:12px;color:var(--warn);background:rgba(245,166,35,.1);
+    border:1px solid rgba(245,166,35,.3);padding:6px 10px;border-radius:8px;margin-bottom:14px}
+  .sec{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .strength,.gap{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;
+    margin:8px 0;border:1px solid var(--line)}
+  .strength{background:rgba(54,201,141,.08)} .gap{background:rgba(245,166,35,.08)}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+  .strength .dot{background:var(--ok)} .gap .dot{background:var(--warn)}
+  .tt{font-weight:700} .td{font-size:13.5px;color:var(--muted)}
+  .pr{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+  .pr b{color:var(--brand)} .pr span{color:var(--muted);font-size:13px}
+  .foot{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}
+  a.link{color:var(--brand);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SCREEN 1: LANDING / INTRO -->
+  <section id="screen1">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="tag">Practice Made Personal</div>
+    <div class="card" style="margin-top:18px">
+      <h1>Let's understand where you stand.</h1>
+      <p>Not another quiz. A short <b style="color:var(--ink)">Learning Diagnostic</b> that figures out
+      what you need to practise — then gives you <i>that</i> practice.</p>
+      <div class="expect">
+        <div><b>15</b><span>carefully designed challenges</span></div>
+        <div><b>~8–15</b><span>minutes, at your pace</span></div>
+        <div><b>0</b><span>right/wrong pressure — it's a profile</span></div>
+      </div>
+      <p style="margin-top:16px;font-size:13.5px">You'll see a mix of concepts, applied problems, a few
+      timed questions, and two quick confidence checks. There are no trick questions — just useful signal.</p>
+      <button class="cta" id="startBtn">Discover My Learning Profile →</button>
+      <div style="text-align:center;margin-top:10px">
+        <span class="pill">Mechanical focus</span><span class="pill">+ Aptitude &amp; Reasoning</span>
+        <span class="pill">Placement prep</span>
+      </div>
+    </div>
+    <div class="foot">Prototype · 3-screen demo wired to the locked 15-question set</div>
+  </section>
+
+  <!-- SCREEN 2: DIAGNOSTIC QUESTION -->
+  <section id="screen2" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="prog">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="pcount" id="pcount">Question 1 of 15</div>
+    </div>
+    <div class="card">
+      <div class="qstyle" id="qstyle">Technical concept</div>
+      <div class="qtext" id="qtext">…</div>
+      <div id="opts"></div>
+      <div class="conf hidden" id="conf">
+        <div class="lbl">How confident are you in your answer?</div>
+        <div class="crow">
+          <button class="cbtn" data-c="high">Very confident</button>
+          <button class="cbtn" data-c="mid">Somewhat confident</button>
+          <button class="cbtn" data-c="low">Unsure</button>
+        </div>
+      </div>
+      <div class="meta"><span id="qtopic">Topic</span><span id="qtime">⏱ 0s</span></div>
+      <button class="cta" id="nextBtn" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: PERSONALIZED RESULT -->
+  <section id="screen3" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="tag">Your Learning Profile</div>
+    <div class="card" style="margin-top:14px">
+      <div class="exp">Experimental snapshot from one short diagnostic — not a validated score. A single assessment suggests; practice confirms.</div>
+      <div class="score" style="display:block">
+        <h2 style="margin:0">Your Learning Profile</h2>
+        <p style="margin:4px 0 0">Based on your responses across concepts, application, reasoning, speed and confidence. This is a <b>probable</b> snapshot from one short diagnostic — practice confirms it. (We don't show a single score yet — here's what matters.)</p>
+      </div>
+
+      <div class="sec">Strengths</div>
+      <div id="strengths"></div>
+
+      <div class="sec">Development areas</div>
+      <div id="gaps"></div>
+
+      <div class="sec">Calibration note</div>
+      <div id="calib" class="td" style="background:var(--chip);border:1px solid var(--line);padding:12px 14px;border-radius:12px"></div>
+
+      <div class="sec">Recommended practice</div>
+      <div id="practice"></div>
+
+      <button class="cta" id="practiceBtn">Start My Practice →</button>
+      <button class="cta ghost" id="restartBtn">Retake diagnostic</button>
+    </div>
+    <div class="foot">Prototype result is computed live from your answers (objective metrics only).</div>
+  </section>
+
+</div>
+
+<script>
+/* ===== Locked 15 questions (from DIAGNOSTIC_FINAL_15_LOCKED.md) ===== */
+const Q = [
+ {style:"Technical concept",topic:"Thermodynamics",conf:false,
+  q:"Which statement best expresses the First Law of Thermodynamics?",
+  o:["Heat always flows from cold to hot",
+     "Energy cannot be created or destroyed, only converted (ΔU = Q − W)",
+     "Entropy of an isolated system always decreases",
+     "Pressure is inversely proportional to volume"],a:1},
+ {style:"Short numerical",topic:"Aptitude · Time & Work",conf:false,
+  q:"A completes a task in 10 days, B in 15 days. Working together, they finish in:",
+  o:["5 days","6 days","12 days","25 days"],a:1},
+ {style:"Real-world scenario",topic:"Engineering Mechanics",conf:false,
+  q:"A car travelling at 20 m/s applies brakes producing a constant deceleration of 5 m/s². Approximately what distance does it cover before stopping?",
+  o:["10 m","40 m","80 m","200 m"],a:1},
+ {style:"Conceptual distinction",topic:"Strength of Materials",conf:false,
+  q:"The clearest distinction between stress and strain is:",
+  o:["Stress is internal resistance per area; strain is the resulting deformation per unit length",
+     "Stress and strain are the same quantity in different units",
+     "Strain causes stress",
+     "Stress is always larger than strain"],a:0},
+ {style:"Problem + confidence",topic:"Thermodynamics",conf:true,
+  q:"A Carnot engine operates between 400 K and 300 K. Its maximum efficiency is:",
+  o:["25%","75%","100%","33.3%"],a:0},
+ {style:"Engineering application",topic:"TOM · Gear trains",conf:false,
+  q:"A driver gear has 20 teeth and the driven gear has 40 teeth. The driven gear rotates:",
+  o:["Twice as fast as the driver","Half as fast as the driver","At the same speed","Four times as fast"],a:1},
+ {style:"Logic / pattern",topic:"Reasoning · Syllogism",conf:false,
+  q:"All alloys are metals. Some metals are magnetic. Which MUST be true?",
+  o:["All alloys are magnetic","Some alloys may be magnetic","No alloys are magnetic","All metals are alloys"],a:1},
+ {style:"What would you do first?",topic:"Strength of Materials",conf:false,
+  q:"You must find the deflection of a loaded beam but cannot recall the exact formula. What is the best FIRST step?",
+  o:["Guess the closest formula you remember",
+     "Draw the free-body diagram, label loads/supports, and note boundary conditions",
+     "Look up the final answer online","Assume the beam is rigid"],a:1},
+ {style:"Technical concept",topic:"TOM · Kinematic pairs",conf:false,
+  q:"A kinematic pair is:",
+  o:["Two gears meshing",
+     "A joint between two links that constrains their relative motion",
+     "A pair of identical mechanisms","Two pulleys on one shaft"],a:1},
+ {style:"Multi-step problem",topic:"Aptitude · Compound Interest",conf:false,
+  q:"₹10,000 is invested at 10% per annum compounded annually. The compound interest earned after 2 years is:",
+  o:["₹1,000","₹2,000","₹2,100","₹1,900"],a:2},
+ {style:"Unfamiliar scenario",topic:"Fluid Mechanics",conf:false,
+  q:"A hot-air balloon rises because the heated air inside is:",
+  o:["Denser than the surrounding air, pushing it up",
+     "Less dense than the surrounding air, so the buoyant force exceeds weight",
+     "Magnetically repelled by Earth","Heavier, creating downward thrust"],a:1},
+ {style:"Timed challenge",topic:"Aptitude · Percentage",conf:true,
+  q:"15% of 240 =",
+  o:["32","36","40","24"],a:1},
+ {style:"Error-analysis",topic:"Thermodynamics",conf:false,
+  q:"A student computes a Carnot engine's efficiency between 127°C and 27°C as 1 − 27/127 ≈ 0.79. What is wrong?",
+  o:["Nothing; the method is correct",
+     "Temperatures must be in Kelvin, not Celsius: 1 − 300/400 = 0.25",
+     "The formula should be 27/127 without subtracting from 1",
+     "Efficiency cannot exceed 50%"],a:1},
+ {style:"Learning-behaviour",topic:"Learning Strategy",conf:false,
+  q:"After getting a practice problem wrong, the most effective next action is to:",
+  o:["Move on and hope it doesn't appear",
+     "Review the underlying concept, then re-solve it and a similar problem",
+     "Memorise the final answer","Skip that topic entirely"],a:1},
+ {style:"Hard unfamiliar",topic:"Engineering Mechanics",conf:true,
+  q:"A 10 kg block rests on a 30° incline (μ_s = 0.3). The minimum force parallel to the plane preventing it from sliding down is closest to: (g ≈ 10 m/s²)",
+  o:["0 N (it won't slide)","50 N","25 N","75 N"],a:2}
+];
+
+/* ===== State ===== */
+let i=0, sel=-1, confSel=null, t0=0, timer=null;
+const res={answers:[],conf:[]};
+
+const $ = id=>document.getElementById(id);
+function show(id){["screen1","screen2","screen3"].forEach(s=>$(s).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo(0,0);}
+
+/* ===== Screen 1 ===== */
+$("startBtn").onclick=()=>{ i=0; res.answers=[]; res.conf=[]; render(); };
+
+/* ===== Screen 2 ===== */
+function render(){
+  const q=Q[i];
+  $("qstyle").textContent=q.style;
+  $("qtext").textContent=q.q;
+  $("qtopic").textContent=q.topic;
+  $("pcount").textContent="Question "+(i+1)+" of "+Q.length;
+  $("bar").style.width=((i)/Q.length*100)+"%";
+  sel=-1; confSel=null; $("nextBtn").disabled=true;
+  $("conf").classList.add("hidden");
+  $("opts").innerHTML="";
+  q.o.forEach((txt,k)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.innerHTML='<span class="k">'+(["A","B","C","D"][k])+'</span> '+txt;
+    b.onclick=()=>{
+      document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); sel=k;
+      if(q.conf){ $("conf").classList.remove("hidden"); }
+      checkNext();
+    };
+    $("opts").appendChild(b);
+  });
+  document.querySelectorAll(".cbtn").forEach(c=>{
+    c.classList.remove("sel");
+    c.onclick=()=>{ document.querySelectorAll(".cbtn").forEach(x=>x.classList.remove("sel"));
+      c.classList.add("sel"); confSel=c.dataset.c; checkNext(); };
+  });
+  t0=Date.now();
+  clearInterval(timer);
+  timer=setInterval(()=>{ $("qtime").textContent="⏱ "+Math.round((Date.now()-t0)/1000)+"s"; },500);
+  show("screen2");
+}
+function checkNext(){ $("nextBtn").disabled = !(sel>=0 && (!Q[i].conf || confSel)); }
+
+$("nextBtn").onclick=()=>{
+  clearInterval(timer);
+  res.answers.push({i,sel,correct:sel===Q[i].a,topic:Q[i].topic,conf:Q[i].conf?confSel:null});
+  if(Q[i].conf) res.conf.push({correct:sel===Q[i].a,conf:confSel});
+  i++;
+  if(i<Q.length) render();
+  else finish();
+};
+
+/* ===== Screen 3: compute objective metrics + profile ===== */
+function finish(){
+  const total=res.answers.length;
+  const correct=res.answers.filter(a=>a.correct).length;
+  const acc=correct/total;
+
+  // per-topic accuracy
+  const byTopic={};
+  res.answers.forEach(a=>{ byTopic[a.topic]=byTopic[a.topic]||{c:0,n:0}; byTopic[a.topic].n++; if(a.correct)byTopic[a.topic].c++; });
+
+  // calibration
+  const conf=res.conf;
+  const over=conf.filter(c=>!c.correct && (c.conf==="high"||c.conf==="mid")).length;
+  const under=conf.filter(c=>c.correct && c.conf==="low").length;
+
+  // readiness — GATED per Redline F-R1 (never reward a guesser with a number)
+  const calFlag = over>=2 ? 'overconfidence_pattern' : under>=2 ? 'underconfidence_pattern' : 'mixed';
+  let readiness = null;
+  if (total >= 12 && acc >= 0.40) {
+    const calAdj = calFlag==='overconfidence_pattern' ? -0.08 : calFlag==='underconfidence_pattern' ? 0.03 : 0;
+    readiness = Math.max(0, Math.min(100, Math.round((acc + calAdj) * 100)));
+  }
+
+  // strengths / gaps
+  const strengths=[], gaps=[];
+  Object.entries(byTopic).forEach(([t,v])=>{
+    const a=v.c/v.n;
+    if(a>=0.67) strengths.push({t,a,v});
+    else if(a<0.5) gaps.push({t,a,v});
+  });
+  strengths.sort((x,y)=>y.a-x.a); gaps.sort((x,y)=>x.a-y.a);
+
+  // DEC-PENDING-2 (owner): readiness is computed above but NOT displayed in MVP.
+  // MVP shows only strengths / gaps / calibration note / recommended practice.
+  // (The gated value remains available server-side for future/analytics use.)
+
+  const sEl=$("strengths");
+  sEl.innerHTML = strengths.length? strengths.map(s=>
+    `<div class="strength"><span class="dot"></span><div><div class="tt">${s.t}</div>
+     <div class="td">${s.v.c}/${s.v.n} correct — probable strength. More evidence needed to confirm mastery.</div></div></div>`).join("")
+   : `<div class="td" style="padding:8px 0">No clear strength yet from this short set — practise fundamentals and retake.</div>`;
+
+  const gEl=$("gaps");
+  gEl.innerHTML = gaps.length? gaps.map(g=>
+    `<div class="gap"><span class="dot"></span><div><div class="tt">${g.t} — priority</div>
+     <div class="td">${g.v.c}/${g.v.n} correct. Targeted practice recommended before reassessment.</div></div></div>`).join("")
+   : `<div class="td" style="padding:8px 0">No major gaps flagged — keep a light, mixed practice to stay sharp.</div>`;
+
+  let calibTxt="Your confidence tracked your accuracy well — a healthy signal.";
+  if(over>=1) calibTxt="Heads-up: "+over+" incorrect answer(s) were submitted with high confidence. Consider slowing down to verify steps.";
+  else if(under>=1) calibTxt="You often doubted answers you actually got right ("+under+" case(s)). Trust your preparation — you know more than you think.";
+  $("calib").textContent=calibTxt;
+
+  // recommended practice from gaps (or light mixed if none)
+  const pr=$("practice");
+  if(gaps.length){
+    pr.innerHTML = gaps.map((g,idx)=>`<div class="pr"><b>${idx+1}. ${g.t}</b> — <span>3 questions, practice mode with explanations</span></div>`).join("");
+  } else {
+    pr.innerHTML = `<div class="pr"><b>1. Mixed refresher</b> — <span>5 questions across your tested topics</span></div>
+                    <div class="pr"><b>2. Timed Percentage</b> — <span>2 questions to build pace</span></div>`;
+  }
+
+  show("screen3");
+}
+
+$("practiceBtn").onclick=()=>alert("Practice module — wired in the MVP build (Agent 07). This prototype stops at the profile.");
+$("restartBtn").onclick=()=>{ i=0; res.answers=[]; res.conf=[]; render(); };
+</script>
+</body>
+</html>
