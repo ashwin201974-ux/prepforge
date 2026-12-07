@@ -1,0 +1,26 @@
+    `<div class="gap"><span class="dot"></span><div><div class="tt">${g.t} — priority</div>
+     <div class="td">${g.v.c}/${g.v.n} correct. Targeted practice recommended before reassessment.</div></div></div>`).join("")
+   : `<div class="td" style="padding:8px 0">No major gaps flagged — keep a light, mixed practice to stay sharp.</div>`;
+
+  let calibTxt="Your confidence tracked your accuracy well — a healthy signal.";
+  if(over>=1) calibTxt="Heads-up: "+over+" incorrect answer(s) were submitted with high confidence. Consider slowing down to verify steps.";
+  else if(under>=1) calibTxt="You often doubted answers you actually got right ("+under+" case(s)). Trust your preparation — you know more than you think.";
+  $("calib").textContent=calibTxt;
+
+  // recommended practice from gaps (or light mixed if none)
+  const pr=$("practice");
+  if(gaps.length){
+    pr.innerHTML = gaps.map((g,idx)=>`<div class="pr"><b>${idx+1}. ${g.t}</b> — <span>3 questions, practice mode with explanations</span></div>`).join("");
+  } else {
+    pr.innerHTML = `<div class="pr"><b>1. Mixed refresher</b> — <span>5 questions across your tested topics</span></div>
+                    <div class="pr"><b>2. Timed Percentage</b> — <span>2 questions to build pace</span></div>`;
+  }
+
+  show("screen3");
+}
+
+$("practiceBtn").onclick=()=>alert("Practice module — wired in the MVP build (Agent 07). This prototype stops at the profile.");
+$("restartBtn").onclick=()=>{ i=0; res.answers=[]; res.conf=[]; render(); };
+</script>
+</body>
+</html>
