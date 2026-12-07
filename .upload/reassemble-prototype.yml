@@ -1,0 +1,41 @@
+name: Reassemble Prototype
+
+on:
+  push:
+    paths:
+      - ".upload/prototype_*.part"
+      - ".upload/prototype.ready"
+
+permissions:
+  contents: write
+
+jobs:
+  reassemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Reassemble exact HTML source
+        run: |
+          set -e
+          if [ ! -f .upload/prototype_00.part ]; then exit 0; fi
+          test -f .upload/prototype_01.part
+          test -f .upload/prototype_02.part
+          test -f .upload/prototype_03.part
+          cat .upload/prototype_00.part               .upload/prototype_01.part               .upload/prototype_02.part               .upload/prototype_03.part               > 06_UX/prototype.html
+          test "$(wc -c < 06_UX/prototype.html)" -eq 19428
+
+      - name: Remove staging chunks and workflow
+        run: |
+          rm -rf .upload
+
+      - name: Commit final prototype
+        run: |
+          git config user.name "prepforge-bot"
+          git config user.email "bot@prepforge.local"
+          git add 06_UX/prototype.html
+          git add -A .upload || true
+          git commit -m "chore: add exact PrepForge UX prototype"
+          git push
