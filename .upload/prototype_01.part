@@ -1,0 +1,108 @@
+      what you need to practise — then gives you <i>that</i> practice.</p>
+      <div class="expect">
+        <div><b>15</b><span>carefully designed challenges</span></div>
+        <div><b>~8–15</b><span>minutes, at your pace</span></div>
+        <div><b>0</b><span>right/wrong pressure — it's a profile</span></div>
+      </div>
+      <p style="margin-top:16px;font-size:13.5px">You'll see a mix of concepts, applied problems, a few
+      timed questions, and two quick confidence checks. There are no trick questions — just useful signal.</p>
+      <button class="cta" id="startBtn">Discover My Learning Profile →</button>
+      <div style="text-align:center;margin-top:10px">
+        <span class="pill">Mechanical focus</span><span class="pill">+ Aptitude &amp; Reasoning</span>
+        <span class="pill">Placement prep</span>
+      </div>
+    </div>
+    <div class="foot">Prototype · 3-screen demo wired to the locked 15-question set</div>
+  </section>
+
+  <!-- SCREEN 2: DIAGNOSTIC QUESTION -->
+  <section id="screen2" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="prog">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="pcount" id="pcount">Question 1 of 15</div>
+    </div>
+    <div class="card">
+      <div class="qstyle" id="qstyle">Technical concept</div>
+      <div class="qtext" id="qtext">…</div>
+      <div id="opts"></div>
+      <div class="conf hidden" id="conf">
+        <div class="lbl">How confident are you in your answer?</div>
+        <div class="crow">
+          <button class="cbtn" data-c="high">Very confident</button>
+          <button class="cbtn" data-c="mid">Somewhat confident</button>
+          <button class="cbtn" data-c="low">Unsure</button>
+        </div>
+      </div>
+      <div class="meta"><span id="qtopic">Topic</span><span id="qtime">⏱ 0s</span></div>
+      <button class="cta" id="nextBtn" disabled>Next →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: PERSONALIZED RESULT -->
+  <section id="screen3" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="tag">Your Learning Profile</div>
+    <div class="card" style="margin-top:14px">
+      <div class="exp">Experimental snapshot from one short diagnostic — not a validated score. A single assessment suggests; practice confirms.</div>
+      <div class="score" style="display:block">
+        <h2 style="margin:0">Your Learning Profile</h2>
+        <p style="margin:4px 0 0">Based on your responses across concepts, application, reasoning, speed and confidence. This is a <b>probable</b> snapshot from one short diagnostic — practice confirms it. (We don't show a single score yet — here's what matters.)</p>
+      </div>
+
+      <div class="sec">Strengths</div>
+      <div id="strengths"></div>
+
+      <div class="sec">Development areas</div>
+      <div id="gaps"></div>
+
+      <div class="sec">Calibration note</div>
+      <div id="calib" class="td" style="background:var(--chip);border:1px solid var(--line);padding:12px 14px;border-radius:12px"></div>
+
+      <div class="sec">Recommended practice</div>
+      <div id="practice"></div>
+
+      <button class="cta" id="practiceBtn">Start My Practice →</button>
+      <button class="cta ghost" id="restartBtn">Retake diagnostic</button>
+    </div>
+    <div class="foot">Prototype result is computed live from your answers (objective metrics only).</div>
+  </section>
+
+</div>
+
+<script>
+/* ===== Locked 15 questions (from DIAGNOSTIC_FINAL_15_LOCKED.md) ===== */
+const Q = [
+ {style:"Technical concept",topic:"Thermodynamics",conf:false,
+  q:"Which statement best expresses the First Law of Thermodynamics?",
+  o:["Heat always flows from cold to hot",
+     "Energy cannot be created or destroyed, only converted (ΔU = Q − W)",
+     "Entropy of an isolated system always decreases",
+     "Pressure is inversely proportional to volume"],a:1},
+ {style:"Short numerical",topic:"Aptitude · Time & Work",conf:false,
+  q:"A completes a task in 10 days, B in 15 days. Working together, they finish in:",
+  o:["5 days","6 days","12 days","25 days"],a:1},
+ {style:"Real-world scenario",topic:"Engineering Mechanics",conf:false,
+  q:"A car travelling at 20 m/s applies brakes producing a constant deceleration of 5 m/s². Approximately what distance does it cover before stopping?",
+  o:["10 m","40 m","80 m","200 m"],a:1},
+ {style:"Conceptual distinction",topic:"Strength of Materials",conf:false,
+  q:"The clearest distinction between stress and strain is:",
+  o:["Stress is internal resistance per area; strain is the resulting deformation per unit length",
+     "Stress and strain are the same quantity in different units",
+     "Strain causes stress",
+     "Stress is always larger than strain"],a:0},
+ {style:"Problem + confidence",topic:"Thermodynamics",conf:true,
+  q:"A Carnot engine operates between 400 K and 300 K. Its maximum efficiency is:",
+  o:["25%","75%","100%","33.3%"],a:0},
+ {style:"Engineering application",topic:"TOM · Gear trains",conf:false,
+  q:"A driver gear has 20 teeth and the driven gear has 40 teeth. The driven gear rotates:",
+  o:["Twice as fast as the driver","Half as fast as the driver","At the same speed","Four times as fast"],a:1},
+ {style:"Logic / pattern",topic:"Reasoning · Syllogism",conf:false,
+  q:"All alloys are metals. Some metals are magnetic. Which MUST be true?",
+  o:["All alloys are magnetic","Some alloys may be magnetic","No alloys are magnetic","All metals are alloys"],a:1},
+ {style:"What would you do first?",topic:"Strength of Materials",conf:false,
+  q:"You must find the deflection of a loaded beam but cannot recall the exact formula. What is the best FIRST step?",
+  o:["Guess the closest formula you remember",
+     "Draw the free-body diagram, label loads/supports, and note boundary conditions",
+     "Look up the final answer online","Assume the beam is rigid"],a:1},
+ {style:"Technical concept",topic:"TOM · Kinematic pairs",conf:false,
