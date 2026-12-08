@@ -186,7 +186,7 @@ The 15 authored times total **780 s = 13.0 min** of pure solving (mean 52 s; ran
 
 1. **Owner** signs DT-1…DT-7 individually and records a new decision, e.g. **DEC-009 "Locked set v2"**, amending DEC-006.
 2. **Agent 03** edits `DIAGNOSTIC_FINAL_15_LOCKED.md` (v2), bumps `setVersion` to `locked-v2` in `src/lib/questions.ts` + prototype, and applies DT-5/DT-6 to both.
-3. **Agent 04** re-runs C1–C10 on the **17 touched items** (Q5 + Q6–Q11 + Q1, Q7, Q8, Q9, Q13) and re-stamps the 9 stale keys from AUD-06.
+3. **Agent 04** re-runs C1–C10 on the **9 items touched by DT-1/DT-5/DT-6** — Q1, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q13 — and re-stamps the 9 stale keys from AUD-06. (Q15 needs an engine-mapping confirmation under DT-3, not a content re-audit.)
 4. **Agent 05/07** confirm the 29-signal recount and Q15's primary before the DB seed.
 5. **Agent 10** updates `TASK_BOARD.md` / `CURRENT_STATE.md`; `DECISIONS.md` records DEC-009.
 
@@ -214,7 +214,7 @@ The 15 authored times total **780 s = 13.0 min** of pure solving (mean 52 s; ran
 ## Next action
 
 1. **Owner:** sign P-1…P-7 (per item; partial approval is fine and the diff table is itemised for that).
-2. **On approval — Agent 03:** publish `locked-v2` to `03b`, bump `setVersion` in `src/lib/questions.ts` + prototype, and hand a 17-item change list to Agent 04.
+2. **On approval — Agent 03:** publish `locked-v2` to `03b`, bump `setVersion` in `src/lib/questions.ts` + prototype, and hand a 9-item change list to Agent 04.
 3. **In parallel — Agent 07:** build scoring against `src/lib/questions.ts` and the §8 types, which are already typed, validated and independent of these decisions except for `setVersion`.
 
 ---
