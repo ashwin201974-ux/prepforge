@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T00:00:00Z",
-  "markdown_files": 11,
-  "code_config_files": 3,
-  "approx_markdown_lines": 2114,
-  "candidate_questions": "45",
+  "generated_at": "2026-12-08T03:20:45Z",
+  "markdown_files": 23,
+  "code_config_files": 1,
+  "approx_markdown_lines": 2786,
+  "candidate_questions": "405",
   "locked_questions": "15",
   "synthetic_learners": "15",
-  "latest_commit": "local-session",
-  "latest_commit_message": "PrepForge diagnostic-core v1 (Agents 02-10)",
-  "latest_commit_time": "2026-12-07T00:00:00Z"
+  "latest_commit": "3e4d8bb",
+  "latest_commit_message": "Add Agent 02 operating prompt",
+  "latest_commit_time": "2026-12-08T03:24:02+05:30"
 }
