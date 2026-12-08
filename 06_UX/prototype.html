@@ -96,11 +96,11 @@
       what you need to practise — then gives you <i>that</i> practice.</p>
       <div class="expect">
         <div><b>15</b><span>carefully designed challenges</span></div>
-        <div><b>~8–15</b><span>minutes, at your pace</span></div>
+        <div><b>~13–18</b><span>minutes, at your pace</span></div>
         <div><b>0</b><span>right/wrong pressure — it's a profile</span></div>
       </div>
-      <p style="margin-top:16px;font-size:13.5px">You'll see a mix of concepts, applied problems, a few
-      timed questions, and two quick confidence checks. There are no trick questions — just useful signal.</p>
+      <p style="margin-top:16px;font-size:13.5px">You'll see a mix of concepts, applied problems, one
+      timed challenge, and three quick confidence checks. There are no trick questions — just useful signal.</p>
       <button class="cta" id="startBtn">Discover My Learning Profile →</button>
       <div style="text-align:center;margin-top:10px">
         <span class="pill">Mechanical focus</span><span class="pill">+ Aptitude &amp; Reasoning</span>
@@ -151,6 +151,9 @@
       <div class="sec">Development areas</div>
       <div id="gaps"></div>
 
+      <div class="sec">Not enough evidence yet</div>
+      <div id="insufficient"></div>
+
       <div class="sec">Calibration note</div>
       <div id="calib" class="td" style="background:var(--chip);border:1px solid var(--line);padding:12px 14px;border-radius:12px"></div>
 
@@ -161,79 +164,268 @@
       <button class="cta ghost" id="restartBtn">Retake diagnostic</button>
     </div>
     <div class="foot">Prototype result is computed live from your answers (objective metrics only).</div>
+    <div class="foot" id="setver"></div>
   </section>
 
 </div>
 
 <script>
-/* ===== Locked 15 questions (from DIAGNOSTIC_FINAL_15_LOCKED.md) ===== */
+/* ===== Locked 15 questions =================================================
+   Verbatim transcription of 03_QUESTIONS/DIAGNOSTIC_FINAL_15_LOCKED.md (DEC-006).
+   Mirrors src/lib/questions.ts — keep the two in step.
+   Fields: id, slot, style, subject/topic/subtopic, difficulty, expectedTimeSec,
+   primary/secondary signal (D1–D9), confidenceAsked, explanation.
+   ========================================================================= */
 const Q = [
- {style:"Technical concept",topic:"Thermodynamics",conf:false,
-  q:"Which statement best expresses the First Law of Thermodynamics?",
-  o:["Heat always flows from cold to hot",
-     "Energy cannot be created or destroyed, only converted (ΔU = Q − W)",
-     "Entropy of an isolated system always decreases",
-     "Pressure is inversely proportional to volume"],a:1},
- {style:"Short numerical",topic:"Aptitude · Time & Work",conf:false,
-  q:"A completes a task in 10 days, B in 15 days. Working together, they finish in:",
-  o:["5 days","6 days","12 days","25 days"],a:1},
- {style:"Real-world scenario",topic:"Engineering Mechanics",conf:false,
-  q:"A car travelling at 20 m/s applies brakes producing a constant deceleration of 5 m/s². Approximately what distance does it cover before stopping?",
-  o:["10 m","40 m","80 m","200 m"],a:1},
- {style:"Conceptual distinction",topic:"Strength of Materials",conf:false,
-  q:"The clearest distinction between stress and strain is:",
-  o:["Stress is internal resistance per area; strain is the resulting deformation per unit length",
-     "Stress and strain are the same quantity in different units",
-     "Strain causes stress",
-     "Stress is always larger than strain"],a:0},
- {style:"Problem + confidence",topic:"Thermodynamics",conf:true,
-  q:"A Carnot engine operates between 400 K and 300 K. Its maximum efficiency is:",
-  o:["25%","75%","100%","33.3%"],a:0},
- {style:"Engineering application",topic:"TOM · Gear trains",conf:false,
-  q:"A driver gear has 20 teeth and the driven gear has 40 teeth. The driven gear rotates:",
-  o:["Twice as fast as the driver","Half as fast as the driver","At the same speed","Four times as fast"],a:1},
- {style:"Logic / pattern",topic:"Reasoning · Syllogism",conf:false,
-  q:"All alloys are metals. Some metals are magnetic. Which MUST be true?",
-  o:["All alloys are magnetic","Some alloys may be magnetic","No alloys are magnetic","All metals are alloys"],a:1},
- {style:"What would you do first?",topic:"Strength of Materials",conf:false,
-  q:"You must find the deflection of a loaded beam but cannot recall the exact formula. What is the best FIRST step?",
-  o:["Guess the closest formula you remember",
-     "Draw the free-body diagram, label loads/supports, and note boundary conditions",
-     "Look up the final answer online","Assume the beam is rigid"],a:1},
- {style:"Technical concept",topic:"TOM · Kinematic pairs",conf:false,
-  q:"A kinematic pair is:",
-  o:["Two gears meshing",
-     "A joint between two links that constrains their relative motion",
-     "A pair of identical mechanisms","Two pulleys on one shaft"],a:1},
- {style:"Multi-step problem",topic:"Aptitude · Compound Interest",conf:false,
-  q:"₹10,000 is invested at 10% per annum compounded annually. The compound interest earned after 2 years is:",
-  o:["₹1,000","₹2,000","₹2,100","₹1,900"],a:2},
- {style:"Unfamiliar scenario",topic:"Fluid Mechanics",conf:false,
-  q:"A hot-air balloon rises because the heated air inside is:",
-  o:["Denser than the surrounding air, pushing it up",
-     "Less dense than the surrounding air, so the buoyant force exceeds weight",
-     "Magnetically repelled by Earth","Heavier, creating downward thrust"],a:1},
- {style:"Timed challenge",topic:"Aptitude · Percentage",conf:true,
-  q:"15% of 240 =",
-  o:["32","36","40","24"],a:1},
- {style:"Error-analysis",topic:"Thermodynamics",conf:false,
-  q:"A student computes a Carnot engine's efficiency between 127°C and 27°C as 1 − 27/127 ≈ 0.79. What is wrong?",
-  o:["Nothing; the method is correct",
-     "Temperatures must be in Kelvin, not Celsius: 1 − 300/400 = 0.25",
-     "The formula should be 27/127 without subtracting from 1",
-     "Efficiency cannot exceed 50%"],a:1},
- {style:"Learning-behaviour",topic:"Learning Strategy",conf:false,
-  q:"After getting a practice problem wrong, the most effective next action is to:",
-  o:["Move on and hope it doesn't appear",
-     "Review the underlying concept, then re-solve it and a similar problem",
-     "Memorise the final answer","Skip that topic entirely"],a:1},
- {style:"Hard unfamiliar",topic:"Engineering Mechanics",conf:true,
-  q:"A 10 kg block rests on a 30° incline (μ_s = 0.3). The minimum force parallel to the plane preventing it from sliding down is closest to: (g ≈ 10 m/s²)",
-  o:["0 N (it won't slide)","50 N","25 N","75 N"],a:2}
+{id:"S1-C1",slot:1,style:"Technical concept",subject:"Mechanical",topic:"Thermodynamics",subtopic:"First law",
+ difficulty:"E",expectedTimeSec:45,isTimed:false,primary:"D1",secondary:[],conf:false,
+ q:"Which statement best expresses the First Law of Thermodynamics?",
+ o:["Heat always flows from cold to hot",
+    "Energy cannot be created or destroyed, only converted (ΔU = Q − W)",
+    "Entropy of an isolated system always decreases",
+    "Pressure is inversely proportional to volume"],a:1,
+ e:"First law = conservation of energy for a closed system: ΔU = Q − W."},
+
+{id:"S2-C2",slot:2,style:"Short numerical",subject:"Aptitude",topic:"Time & Work",subtopic:"Combined rate",
+ difficulty:"E",expectedTimeSec:50,isTimed:false,primary:"D2",secondary:["D6"],conf:false,
+ q:"A completes a task in 10 days, B in 15 days. Together they finish in:",
+ o:["5 days","6 days","12 days","25 days"],a:1,
+ e:"1/10 + 1/15 = 5/30 = 1/6 per day → 6 days."},
+
+{id:"S3-C1",slot:3,style:"Real-world scenario",subject:"Mechanical",topic:"Engineering Mechanics",subtopic:"Kinematics",
+ difficulty:"M",expectedTimeSec:60,isTimed:false,primary:"D3",secondary:["D5"],conf:false,
+ q:"A car at 20 m/s brakes at 5 m/s² constant deceleration. Stopping distance ≈ ?",
+ o:["10 m","40 m","80 m","200 m"],a:1,
+ e:"v² = u² + 2as → 0 = 400 + 2(−5)s → s = 40 m."},
+
+{id:"S4-C1",slot:4,style:"Conceptual distinction",subject:"Mechanical",topic:"Strength of Materials",subtopic:"Stress–Strain",
+ difficulty:"M",expectedTimeSec:50,isTimed:false,primary:"D1",secondary:["D4"],conf:false,
+ q:"The clearest distinction between stress and strain is:",
+ o:["Stress is internal resistance per area; strain is resulting deformation per unit length",
+    "They are the same quantity in different units",
+    "Strain causes stress",
+    "Stress is always larger than strain"],a:0,
+ e:"Stress σ = F/A (Pa); strain ε = ΔL/L (dimensionless). Cause vs effect."},
+
+{id:"S5-C2",slot:5,style:"Problem + confidence",subject:"Mechanical",topic:"Thermodynamics",subtopic:"Carnot",
+ difficulty:"M",expectedTimeSec:55,isTimed:false,primary:"D1",secondary:["D7"],conf:true,
+ q:"A Carnot engine operates between 400 K and 300 K. Max efficiency is:",
+ o:["25%","75%","100%","33.3%"],a:0,
+ e:"η = 1 − 300/400 = 0.25 = 25%."},
+
+{id:"S6-C1",slot:6,style:"Engineering application",subject:"Mechanical",topic:"Theory of Machines",subtopic:"Gear trains",
+ difficulty:"M",expectedTimeSec:55,isTimed:false,primary:"D3",secondary:["D1"],conf:false,
+ q:"Driver gear 20 teeth, driven gear 40 teeth. Driven rotates:",
+ o:["Twice as fast","Half as fast","Same speed","Four times as fast"],a:1,
+ e:"Speed ratio = 40/20 = 2 → driven turns at ½ driver speed."},
+
+{id:"S7-C3",slot:7,style:"Logic / pattern",subject:"Reasoning",topic:"Syllogism",
+ difficulty:"M",expectedTimeSec:50,isTimed:false,primary:"D4",secondary:["D2"],conf:false,
+ q:"All alloys are metals. Some metals are magnetic. Which MUST be true?",
+ o:["All alloys are magnetic","Some alloys may be magnetic","No alloys are magnetic","All metals are alloys"],a:1,
+ e:"Only \"some may be\" follows safely; \"all\" over-generalises."},
+
+{id:"S8-C1",slot:8,style:"What would you do first?",subject:"Mechanical",topic:"Strength of Materials",subtopic:"Beam deflection",
+ difficulty:"M",expectedTimeSec:50,isTimed:false,primary:"D5",secondary:["D9"],conf:false,
+ q:"Need beam deflection but forgot the formula. Best FIRST step?",
+ o:["Guess the closest formula","Draw FBD, label loads/supports, note boundary conditions",
+    "Look up final answer","Assume beam is rigid"],a:1,
+ e:"Establishing FBD + conditions is the correct decomposition."},
+
+{id:"S9-C1",slot:9,style:"Technical concept",subject:"Mechanical",topic:"Theory of Machines",subtopic:"Kinematic pairs",
+ difficulty:"M",expectedTimeSec:45,isTimed:false,primary:"D1",secondary:[],conf:false,
+ q:"A kinematic pair is:",
+ o:["Two gears meshing","A joint between two links constraining relative motion",
+    "A pair of identical mechanisms","Two pulleys on one shaft"],a:1,
+ e:"Two elements in contact permitting only specified relative motion."},
+
+{id:"S10-C2",slot:10,style:"Multi-step problem",subject:"Aptitude",topic:"Compound Interest",
+ difficulty:"M",expectedTimeSec:60,isTimed:false,primary:"D5",secondary:["D6"],conf:false,
+ q:"₹10,000 at 10% p.a. compounded annually. CI after 2 years =",
+ o:["₹1,000","₹2,000","₹2,100","₹1,900"],a:2,
+ e:"A = 10000×1.1² = 12,100; CI = 2,100."},
+
+{id:"S11-C1",slot:11,style:"Unfamiliar scenario",subject:"Mechanical",topic:"Fluid Mechanics",subtopic:"Buoyancy (applied)",
+ difficulty:"M",expectedTimeSec:55,isTimed:false,primary:"D3",secondary:["D4"],conf:false,
+ q:"A hot-air balloon rises because heated air inside is:",
+ o:["Denser, pushing up","Less dense, so buoyancy exceeds weight",
+    "Magnetically repelled","Heavier, creating downward thrust"],a:1,
+ e:"Heated air is less dense; displaced cooler air's buoyant force > weight."},
+
+{id:"S12-C1",slot:12,style:"Timed challenge",subject:"Aptitude",topic:"Percentage",subtopic:"Timed",
+ difficulty:"E",expectedTimeSec:20,isTimed:true,primary:"D6",secondary:["D7"],conf:true,
+ q:"15% of 240 =",
+ o:["32","36","40","24"],a:1,
+ e:"10% = 24; 5% = 12; total 36."},
+
+{id:"S13-C1",slot:13,style:"Error-analysis",subject:"Mechanical",topic:"Thermodynamics",subtopic:"Carnot error",
+ difficulty:"M",expectedTimeSec:55,isTimed:false,primary:"D8",secondary:["D4"],conf:false,
+ q:"Student computes Carnot efficiency between 127°C and 27°C as 1 − 27/127 ≈ 0.79. Wrong because:",
+ o:["Method correct","Must use Kelvin: 1 − 300/400 = 0.25",
+    "Should be 27/127 without subtracting from 1","Efficiency can't exceed 50%"],a:1,
+ e:"Carnot needs absolute T: 400 K and 300 K → η = 0.25."},
+
+{id:"S14-C1",slot:14,style:"Learning-behaviour",subject:"Learning",topic:"Error recovery",
+ difficulty:"E",expectedTimeSec:40,isTimed:false,primary:"D9",secondary:["D5"],conf:false,
+ q:"After getting a practice problem wrong, most effective next action:",
+ o:["Move on","Review concept, re-solve it + a similar problem","Memorise the answer","Skip the topic"],a:1,
+ e:"Retrieval + elaboration is the evidence-backed durable-learning path."},
+
+{id:"S15-C1",slot:15,style:"Hard unfamiliar",subject:"Mechanical",topic:"Engineering Mechanics",subtopic:"Incline + friction",
+ difficulty:"H",expectedTimeSec:90,isTimed:false,primary:"D3",secondary:["D4","D7"],conf:true,
+ q:"A 10 kg block rests on a 30° incline (μ_s = 0.3). Minimum force parallel to the plane preventing it sliding down ≈ ? (g ≈ 10 m/s²)",
+ o:["0 N","50 N","25 N","75 N"],a:2,
+ e:"Down-component = mg sin30 = 50 N. N = mg cos30 ≈ 86.6 N. Max static friction = μ_s N = 0.3×86.6 ≈ 26 N. Net down = 50 − 26 ≈ 24 N → ≈25 N force up the plane needed. Option C correct."}
 ];
 
+const SET_VERSION = "locked-v1";
+
+/* ===== Engine constants — DEC-PENDING-2: locked as final ================== */
+const EVIDENCE_MIN_ITEMS = 12;
+const EVIDENCE_MIN_ACC   = 0.40;
+const RATIO_EFFICIENT    = 1.3;
+const RATIO_SLOW         = 1.8;
+const CAL_ADJ_OVER       = -0.08;
+const CAL_ADJ_UNDER      = 0.03;
+const STRENGTH_ACC       = 0.67;
+const GAP_ACC            = 0.5;
+const APPLICATION_STRONG = 0.6;
+const CONSISTENCY_DROP   = 0.4;
+const MIN_SIGNALS = {D1:3,D2:2,D3:2,D4:2,D5:1,D6:3,D7:3,D8:1,D9:1}; // framework §3 floors
+const DIM_LABEL = {
+  D1:"Conceptual knowledge", D2:"Quantitative reasoning", D3:"Applied transfer",
+  D4:"Reasoning", D5:"Problem decomposition", D6:"Efficiency",
+  D7:"Confidence calibration", D8:"Error recognition", D9:"Learning strategy"
+};
+
+/* ===== Deterministic engine (05 §2.3–§2.5, §3). Pure: responses in, profile out.
+   Needs no DOM, so it can be unit-tested — see the vectors at the bottom. ===== */
+function computeProfile(responses){
+  const total   = responses.length;
+  const correct = responses.filter(r=>r.correct).length;
+  const acc     = total ? correct/total : 0;
+  const byQ     = {}; responses.forEach(r=>{ byQ[r.qid]=r; });
+
+  /* --- dimension evidence: an item counts toward every signal it carries --- */
+  const dims = {};
+  Object.keys(MIN_SIGNALS).forEach(s=>{ dims[s]={signal:s,n:0,correct:0,acc:0,underSampled:false,topics:[]}; });
+  responses.forEach(r=>{
+    const q = Q.find(x=>x.id===r.qid);
+    [r.primary].concat(r.secondary||[]).forEach(sig=>{
+      const d = dims[sig]; if(!d) return;
+      d.n += 1; if(r.correct) d.correct += 1;
+      if(q && d.topics.indexOf(q.topic) < 0) d.topics.push(q.topic);
+    });
+  });
+  Object.values(dims).forEach(d=>{
+    d.acc = d.n ? d.correct/d.n : 0;
+    d.underSampled = d.n < MIN_SIGNALS[d.signal];
+  });
+
+  /* --- time classification (05 §2.3) --- */
+  const timings = responses.map(r=>{
+    const ratio = r.expectedMs>0 ? r.timeMs/r.expectedMs : Infinity;
+    let cls;
+    if (r.timeMs<=0)                                  cls = "NO_EVIDENCE";
+    else if (ratio<=RATIO_EFFICIENT && r.correct)      cls = "EFFICIENT";
+    else if (ratio>RATIO_SLOW && !r.correct)           cls = "SLOW_WRONG";
+    else if (ratio>RATIO_SLOW && r.difficulty==="H" && r.correct) cls = "CAREFUL_HARD";
+    else if (ratio>RATIO_SLOW && r.correct)            cls = "SPEED_GAP";
+    else if (r.correct)                                cls = "NORMAL";
+    else                                               cls = "NO_EVIDENCE";
+    return {qid:r.qid, slot:r.slot, ratio, classification:cls, difficulty:r.difficulty, correct:r.correct};
+  });
+  const count = c => timings.filter(t=>t.classification===c).length;
+  const speedGaps = count("SPEED_GAP");
+
+  /* --- confidence calibration (05 §2.4; DEC-PENDING-2: high/mid = confident) --- */
+  const confR = responses.filter(r=>r.confidence);
+  const over  = confR.filter(r=>!r.correct && (r.confidence==="high"||r.confidence==="mid")).length;
+  const under = confR.filter(r=> r.correct &&  r.confidence==="low").length;
+  const calFlag = over>=2 ? "overconfidence_pattern"
+                 : under>=2 ? "underconfidence_pattern"
+                 : "mixed/insufficient";
+
+  /* --- readiness: gated (05 §2.5, F-R1). Computed, NOT displayed (DEC-PENDING-2) --- */
+  const gatePassed = total >= EVIDENCE_MIN_ITEMS && acc >= EVIDENCE_MIN_ACC;
+  let readiness = null;
+  if (gatePassed){
+    const adj = calFlag==="overconfidence_pattern" ? CAL_ADJ_OVER
+              : calFlag==="underconfidence_pattern" ? CAL_ADJ_UNDER : 0;
+    readiness = Math.max(0, Math.min(100, Math.round((acc+adj)*100)));
+  }
+
+  /* --- consistency: needs >=2 easy AND >=2 hard/unfamiliar items (F-R2) --- */
+  const hardTier = responses.filter(r=>{
+    const q = Q.find(x=>x.id===r.qid);
+    return q && (q.difficulty==="H" || q.style.indexOf("Unfamiliar")>=0);
+  });
+  const easyTier = responses.filter(r=>r.difficulty==="E");
+  const mean = arr => arr.length ? arr.filter(r=>r.correct).length/arr.length : null;
+  const easyAcc = mean(easyTier), hardAcc = mean(hardTier);
+  const consistencyReady = easyTier.length>=2 && hardTier.length>=2;
+  const consistencyDrop = consistencyReady ? (easyAcc - hardAcc) : null;
+
+  /* --- probable gaps: the four locked rules, nothing else (05 §3) --- */
+  /* Claim rule: a strength or gap needs >=2 items AND its dimension floor.
+     One item is an observation, never a claim (framework §9: hypothesis, not
+     conclusion). Below 12 answered items no strength/gap claim is made at all. */
+  const claimsSuppressed = total < EVIDENCE_MIN_ITEMS;
+  const claimable = d => d.n > 0 && d.n >= Math.max(2, MIN_SIGNALS[d.signal]);
+
+  const gaps = [];
+  const d1 = dims.D1, d3 = dims.D3;
+  if (!d1.underSampled && claimable(d1) && d1.acc < GAP_ACC){
+    gaps.push({type:"knowledge_gap", area:DIM_LABEL.D1,
+      evidence:`D1 ${d1.correct}/${d1.n} correct (${d1.topics.join(", ")})`,
+      why:"Core concept items below 50%."});
+  }
+  if (claimable(d1) && claimable(d3) && d1.acc >= APPLICATION_STRONG && d3.acc < GAP_ACC){
+    gaps.push({type:"application_gap", area:DIM_LABEL.D3,
+      evidence:`D1 ${d1.correct}/${d1.n} vs D3 ${d3.correct}/${d3.n}`,
+      why:"Concepts hold, transfer to applied items does not."});
+  }
+  if (speedGaps >= 2){
+    gaps.push({type:"speed_gap", area:DIM_LABEL.D6,
+      evidence:`${speedGaps} items over ${RATIO_SLOW}× their expected time`,
+      why:"Correct but slow on easy/moderate items."});
+  }
+  if (consistencyDrop !== null && consistencyDrop > CONSISTENCY_DROP){
+    gaps.push({type:"consistency_gap", area:"Consistency as difficulty rises",
+      evidence:`easy ${Math.round(easyAcc*100)}% vs hard/unfamiliar ${Math.round(hardAcc*100)}% across ${hardTier.length} items`,
+      why:"Performance drops sharply when the item is hard or unfamiliar."});
+  }
+  gaps.forEach(g=>{ g.confidence = "probable"; });
+  if (claimsSuppressed) gaps.length = 0;
+
+  /* --- strengths: dimension-level, claimable, accuracy-based.
+         D6/D7 are excluded: they are time- and confidence-derived, not accuracy. --- */
+  const strengths = claimsSuppressed ? [] : Object.values(dims)
+    .filter(d=>d.signal!=="D6" && d.signal!=="D7" && claimable(d) && d.acc >= STRENGTH_ACC)
+    .map(d=>({area:DIM_LABEL[d.signal], signal:d.signal, correct:d.correct, n:d.n, acc:d.acc,
+              topics:d.topics}))
+    .sort((a,b)=>b.acc-a.acc);
+
+  /* --- weak evidence: dimensions that cannot support any claim.
+         "below-floor" = fewer items than the framework §3 minimum;
+         "single-item" = floor met on the permissive reading, but one item is
+         still an observation. Both are shown raw, with no strength/gap label. --- */
+  const weakEvidence = Object.values(dims)
+    .filter(d=>d.n>0 && !claimable(d))
+    .map(d=>({area:DIM_LABEL[d.signal], signal:d.signal, correct:d.correct, n:d.n,
+              floor:MIN_SIGNALS[d.signal],
+              reason: d.n < MIN_SIGNALS[d.signal] ? "below-floor" : "single-item"}))
+    .sort((a,b)=>a.signal.localeCompare(b.signal));
+
+  return {total, correct, acc, dims, timings, speedGaps,
+          calibration:{itemsAnswered:confR.length, over, under, flag:calFlag},
+          readiness, gatePassed, consistencyDrop, consistencyReady,
+          easyAcc, hardAcc, hardN:hardTier.length, easyN:easyTier.length,
+          claimsSuppressed, strengths, gaps, weakEvidence};
+}
+
 /* ===== State ===== */
-let i=0, sel=-1, confSel=null, t0=0, timer=null;
+let i=0, sel=-1, confSel=null, t0=0, tAnswer=0, timer=null;
 const res={answers:[],conf:[]};
 
 const $ = id=>document.getElementById(id);
@@ -247,10 +439,10 @@ function render(){
   const q=Q[i];
   $("qstyle").textContent=q.style;
   $("qtext").textContent=q.q;
-  $("qtopic").textContent=q.topic;
+  $("qtopic").textContent=q.subject+" · "+q.topic+(q.subtopic?" · "+q.subtopic:"");
   $("pcount").textContent="Question "+(i+1)+" of "+Q.length;
   $("bar").style.width=((i)/Q.length*100)+"%";
-  sel=-1; confSel=null; $("nextBtn").disabled=true;
+  sel=-1; confSel=null; tAnswer=0; $("nextBtn").disabled=true;
   $("conf").classList.add("hidden");
   $("opts").innerHTML="";
   q.o.forEach((txt,k)=>{
@@ -259,6 +451,7 @@ function render(){
     b.onclick=()=>{
       document.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
       b.classList.add("sel"); sel=k;
+      tAnswer=Date.now();                    // clock stops at OPTION choice, not at Next
       if(q.conf){ $("conf").classList.remove("hidden"); }
       checkNext();
     };
@@ -271,87 +464,115 @@ function render(){
   });
   t0=Date.now();
   clearInterval(timer);
-  timer=setInterval(()=>{ $("qtime").textContent="⏱ "+Math.round((Date.now()-t0)/1000)+"s"; },500);
+  timer=setInterval(()=>{
+    const secs=Math.round((Date.now()-(tAnswer||t0))/1000);
+    $("qtime").textContent="⏱ "+secs+"s"+(q.isTimed?" · target "+q.expectedTimeSec+"s":"");
+  },500);
+  $("qtime").textContent="⏱ 0s"+(q.isTimed?" · target "+q.expectedTimeSec+"s":"");
   show("screen2");
 }
 function checkNext(){ $("nextBtn").disabled = !(sel>=0 && (!Q[i].conf || confSel)); }
 
 $("nextBtn").onclick=()=>{
   clearInterval(timer);
-  res.answers.push({i,sel,correct:sel===Q[i].a,topic:Q[i].topic,conf:Q[i].conf?confSel:null});
-  if(Q[i].conf) res.conf.push({correct:sel===Q[i].a,conf:confSel});
+  const q=Q[i];
+  const timeMs = Math.max(1, (tAnswer||Date.now()) - t0);
+  res.answers.push({
+    qid:q.id, slot:q.slot, sel, correct:sel===q.a, topic:q.topic,
+    timeMs, expectedMs:q.expectedTimeSec*1000, difficulty:q.difficulty,
+    primary:q.primary, secondary:q.secondary,
+    confidence:q.conf?confSel:null
+  });
+  if(q.conf) res.conf.push({correct:sel===q.a, conf:confSel});
   i++;
   if(i<Q.length) render();
   else finish();
 };
 
-/* ===== Screen 3: compute objective metrics + profile ===== */
+/* ===== Screen 3 ===== */
 function finish(){
-  const total=res.answers.length;
-  const correct=res.answers.filter(a=>a.correct).length;
-  const acc=correct/total;
+  const p = computeProfile(res.answers);
 
-  // per-topic accuracy
-  const byTopic={};
-  res.answers.forEach(a=>{ byTopic[a.topic]=byTopic[a.topic]||{c:0,n:0}; byTopic[a.topic].n++; if(a.correct)byTopic[a.topic].c++; });
+  // DEC-PENDING-2: readiness is computed (p.readiness) but NOT displayed in MVP.
 
-  // calibration
-  const conf=res.conf;
-  const over=conf.filter(c=>!c.correct && (c.conf==="high"||c.conf==="mid")).length;
-  const under=conf.filter(c=>c.correct && c.conf==="low").length;
-
-  // readiness — GATED per Redline F-R1 (never reward a guesser with a number)
-  const calFlag = over>=2 ? 'overconfidence_pattern' : under>=2 ? 'underconfidence_pattern' : 'mixed';
-  let readiness = null;
-  if (total >= 12 && acc >= 0.40) {
-    const calAdj = calFlag==='overconfidence_pattern' ? -0.08 : calFlag==='underconfidence_pattern' ? 0.03 : 0;
-    readiness = Math.max(0, Math.min(100, Math.round((acc + calAdj) * 100)));
-  }
-
-  // strengths / gaps
-  const strengths=[], gaps=[];
-  Object.entries(byTopic).forEach(([t,v])=>{
-    const a=v.c/v.n;
-    if(a>=0.67) strengths.push({t,a,v});
-    else if(a<0.5) gaps.push({t,a,v});
-  });
-  strengths.sort((x,y)=>y.a-x.a); gaps.sort((x,y)=>x.a-y.a);
-
-  // DEC-PENDING-2 (owner): readiness is computed above but NOT displayed in MVP.
-  // MVP shows only strengths / gaps / calibration note / recommended practice.
-  // (The gated value remains available server-side for future/analytics use.)
-
+  const topicHint = topics => topics.length<=2 ? topics.join(", ")
+    : topics.slice(0,2).join(", ")+" +"+(topics.length-2)+" more";
   const sEl=$("strengths");
-  sEl.innerHTML = strengths.length? strengths.map(s=>
-    `<div class="strength"><span class="dot"></span><div><div class="tt">${s.t}</div>
-     <div class="td">${s.v.c}/${s.v.n} correct — probable strength. More evidence needed to confirm mastery.</div></div></div>`).join("")
-   : `<div class="td" style="padding:8px 0">No clear strength yet from this short set — practise fundamentals and retake.</div>`;
+  const topStrengths = p.strengths.slice(0,3);
+  sEl.innerHTML = p.claimsSuppressed ? `<div class="td" style="padding:8px 0">Withheld — not enough
+      of the diagnostic was answered to claim a strength.</div>` : p.strengths.length ? topStrengths.map(s=>
+    `<div class="strength"><span class="dot"></span><div><div class="tt">${s.area}</div>
+     <div class="td">${s.correct}/${s.n} correct across ${topicHint(s.topics)} — probable strength.
+     More evidence needed to confirm mastery.</div></div></div>`).join("")
+     + (p.strengths.length>3 ? `<div class="td" style="padding:6px 0">+${p.strengths.length-3} more
+        measured area${p.strengths.length-3===1?"":"s"} above the ${Math.round(STRENGTH_ACC*100)}% threshold.</div>` : "")
+   : `<div class="td" style="padding:8px 0">No area cleared both the evidence floor and the
+      ${Math.round(STRENGTH_ACC*100)}% threshold on this short set. That is itself information:
+      practise broadly, then retake.</div>`;
 
   const gEl=$("gaps");
-  gEl.innerHTML = gaps.length? gaps.map(g=>
-    `<div class="gap"><span class="dot"></span><div><div class="tt">${g.t} — priority</div>
-     <div class="td">${g.v.c}/${g.v.n} correct. Targeted practice recommended before reassessment.</div></div></div>`).join("")
-   : `<div class="td" style="padding:8px 0">No major gaps flagged — keep a light, mixed practice to stay sharp.</div>`;
+  gEl.innerHTML = p.claimsSuppressed ? `<div class="td" style="padding:8px 0">Withheld — not enough
+      of the diagnostic was answered to claim a gap.</div>` : p.gaps.length ? p.gaps.map(g=>
+    `<div class="gap"><span class="dot"></span><div><div class="tt">${g.area} — probable gap</div>
+     <div class="td">${g.why} <b>Evidence:</b> ${g.evidence}. Single diagnostic — practice will confirm.</div></div></div>`).join("")
+   : `<div class="td" style="padding:8px 0">No probable gap cleared its evidence floor on this set.
+      Keep a light, mixed practice to stay sharp.</div>`;
 
-  let calibTxt="Your confidence tracked your accuracy well — a healthy signal.";
-  if(over>=1) calibTxt="Heads-up: "+over+" incorrect answer(s) were submitted with high confidence. Consider slowing down to verify steps.";
-  else if(under>=1) calibTxt="You often doubted answers you actually got right ("+under+" case(s)). Trust your preparation — you know more than you think.";
+  const iEl=$("insufficient");
+  const weak = p.weakEvidence.map(d=>{
+    const why = d.reason==="single-item"
+      ? `only ${d.n} item probes this area — an observation, not a claim`
+      : `${d.n} item${d.n===1?"":"s"} is below the ${d.floor}-item evidence floor for this area`;
+    return `<div class="td" style="padding:6px 0"><b>${d.area}:</b> ${d.correct}/${d.n} correct,
+            but ${why}. <b>No claim made</b> — the practice loop adds the missing evidence.</div>`;
+  }).join("");
+  const suppressed = p.claimsSuppressed
+    ? `<div class="td" style="padding:6px 0">Only ${p.total} of 15 items were answered.
+       Strengths and gaps are withheld — a partial diagnostic cannot support either
+       (the evidence gate needs ${EVIDENCE_MIN_ITEMS} items).</div>`
+    : "";
+  iEl.innerHTML = (suppressed + weak) ||
+    `<div class="td" style="padding:6px 0">Every measured area had enough items to support a
+     cautious claim.</div>`;
+
+  // Calibration note — claims a PATTERN only at 2+ events; 1 event is described as 1 event.
+  const c=p.calibration;
+  let calibTxt;
+  if (c.itemsAnswered===0) calibTxt="No confidence data recorded.";
+  else if (c.over>=2) calibTxt=`${c.over} of ${c.itemsAnswered} confident answers were wrong — an overconfidence pattern. Assume less, verify steps: substitute your answer back before committing.`;
+  else if (c.under>=2) calibTxt=`${c.under} of ${c.itemsAnswered} answers you doubted were actually correct — an underconfidence pattern. Trust your preparation; you know more than you think.`;
+  else if (c.over===1 && c.under===1) calibTxt=`Your confidence was off in both directions once each (1 confident miss, 1 needless doubt) across ${c.itemsAnswered} checked items. No pattern yet — single events on this short set.`;
+  else if (c.over===1) calibTxt=`One confident answer was wrong (1 of ${c.itemsAnswered}). Too few to call a pattern — worth checking your working on the next one.`;
+  else if (c.under===1) calibTxt=`One answer you doubted was correct (1 of ${c.itemsAnswered}). Too few to call a pattern.`;
+  else calibTxt=`Your confidence tracked your accuracy across ${c.itemsAnswered} checked items — a healthy signal.`;
+  if (p.speedGaps>0 && p.gaps.every(g=>g.type!=="speed_gap")) {
+    calibTxt += ` You were also slower than ${RATIO_SLOW}× target on ${p.speedGaps} item${p.speedGaps===1?"":"s"}.`;
+  }
   $("calib").textContent=calibTxt;
 
-  // recommended practice from gaps (or light mixed if none)
-  const pr=$("practice");
-  if(gaps.length){
-    pr.innerHTML = gaps.map((g,idx)=>`<div class="pr"><b>${idx+1}. ${g.t}</b> — <span>3 questions, practice mode with explanations</span></div>`).join("");
-  } else {
-    pr.innerHTML = `<div class="pr"><b>1. Mixed refresher</b> — <span>5 questions across your tested topics</span></div>
-                    <div class="pr"><b>2. Timed Percentage</b> — <span>2 questions to build pace</span></div>`;
+  // Recommended practice is driven by gap TYPE, so a speed gap never triggers concept review.
+  const pr=$("practice"), items=[];
+  p.gaps.forEach(g=>{
+    if(g.type==="knowledge_gap")      items.push([g.area,"3 concept questions with worked explanations"]);
+    if(g.type==="application_gap")    items.push([g.area,"3 applied problems using concepts you already hold"]);
+    if(g.type==="speed_gap")          items.push(["Timed drill","2 timed items at a comfortable level — pace, not new theory"]);
+    if(g.type==="consistency_gap")    items.push(["Graduated difficulty","4 items stepping easy → hard in your transferred areas"]);
+  });
+  if(p.speedGaps===1) items.push(["Pace check","1 timed item to confirm whether that was a one-off"]);
+  if(!items.length){
+    items.push(["Mixed refresher","5 questions across your tested topics"]);
+    items.push(["Timed Percentage","2 questions to build pace"]);
   }
+  pr.innerHTML = items.map((it,idx)=>
+    `<div class="pr"><b>${idx+1}. ${it[0]}</b> — <span>${it[1]}</span></div>`).join("");
 
+  $("setver").textContent = `Set ${SET_VERSION} · ${p.total} answered · scored by the locked 05 rules (no AI involved)`;
   show("screen3");
 }
 
-$("practiceBtn").onclick=()=>alert("Practice module — wired in the MVP build (Agent 07). This prototype stops at the profile.");
+$("practiceBtn").onclick=()=>alert("Practice module — wired in the MVP build (Agent 07). Explanations exist per item in src/lib/questions.ts and are surfaced here, never during the diagnostic.");
 $("restartBtn").onclick=()=>{ i=0; res.answers=[]; res.conf=[]; render(); };
+
 </script>
 </body>
 </html>

@@ -378,6 +378,51 @@ Open schema question that must be answered before this file is written: **Q15's 
 3. **Agent 04 (Sentinel):** re-run C1–C10 over the locked 15 **as locked text** (not by ID), and re-stamp the 9 stale keys.
 4. **Agent 07 (Blueprint):** implement `src/lib/questions.ts` against the §8 contract, then the 05 §3 gap engine — **before** the UI is wired to a scoring model that cannot produce three of its four gap types.
 
-**Files produced:** `03_QUESTIONS/AGENT_03_LOCKED_SET_IMPLEMENTATION_AUDIT.md` (this file). **No other file was modified** — the locked set, the prototype, the engine, and the architecture are untouched pending owner decisions D1–D8.
+**Files produced (first pass):** this file only — the locked set, the prototype, the engine and the architecture were untouched, pending owner decisions D1–D8. **Second pass (same session, owner-authorised) is recorded in §13 below.**
 
 **Dependencies:** owner decisions D1–D8 → Agent 03 v2 re-lock → Agent 04 re-audit of the locked text → Agent 07 build of `src/lib/questions.ts` + the 05 §3 gap engine. Until those land, any scoring UI built on the current prototype will emit a profile that cannot measure D6, D8, speed gaps, application gaps, or consistency gaps — and will report them with a top-line answer-key bias of B×11/D×0.
+
+
+---
+
+## 13. Status update — second pass, 2026-12-08
+
+Owner directed all three next actions. The **locked question set was not touched** (`DIAGNOSTIC_FINAL_15_LOCKED.md` is unchanged); everything below is code or a proposal document.
+
+**New files**
+
+| File | Purpose |
+|---|---|
+| `src/lib/types.ts` | Canonical types: 16-field `Question`, `Response` (05 §2.1 superset), `ObjectiveEvidence` (05 §4), framework §3 floors, evidence/readiness constants |
+| `src/lib/questions.ts` | `locked-v1` transcription with `provenance` + `verificationStatus`; `validateQuestionSet()`, `dimensionCoverage()`, `getQuestionBySlot()` |
+| `03_QUESTIONS/AGENT_03_LOCKED_SET_V2_RELOCK_PROPOSAL.md` | DT-1…DT-7 diffs for the 7 remaining findings, itemised for per-item sign-off |
+
+**Verification performed** (not assertions — executed)
+- `tsc --strict --noUnusedLocals --noUnusedParameters` → 0 errors on both modules.
+- `validateQuestionSet()` → PASS, 0 errors (15 items, unique slots, 4 options each, exactly one key, confidence on 5/12/15, one timed item, every dimension above its floor).
+- Locked-text fidelity: every prompt, all 60 options and all 15 explanations matched the Markdown verbatim — **0 mismatches**.
+- Engine vectors (10): all-B guesser, perfect/normal, perfect/slow (>1.8×), P01 strong-but-shy, P02 weak/high-confidence, abandoner (9 items), only-Q13-wrong, only-Q15-wrong, application gap, speed+knowledge gap. Each produced the expected gap type or an explicit "no claim".
+- Full page driven through a stub DOM: 15 items answered, all four result sections rendered, no runtime error, Next correctly gated by the confidence row.
+
+**Finding-by-finding status**
+
+| ID | Status | Where |
+|---|---|---|
+| AUD-01 | **Partially resolved** — the data implementation now exists (`src/lib/questions.ts`); no application code yet (that is 07/T-12) | `src/lib/` |
+| AUD-02 · gap taxonomy | **Fixed in prototype** — dimension-level rules, all four locked gap types reachable, no topic-level "priority" construct | prototype `computeProfile` |
+| AUD-03 · "two" confidence checks | **Fixed** — copy now says three | prototype line 103 |
+| AUD-04 · key bias B×11/D×0 | **Open** — needs an owner decision; proposal **DT-5** | — |
+| AUD-05 · 7 wrong citations | **Open in the locked file**; truth is now encoded in `provenance` per item; proposal **DT-1** | `questions.ts` |
+| AUD-06 · 9 stale audited keys | **Open** — Agent 04 must re-stamp | — |
+| AUD-07 · missing fields | **Fixed** — 16 fields in the module, full field set in the prototype | `types.ts`, prototype |
+| AUD-08 · signal count 27 vs 29 | **Open** — proposal **DT-2** | — |
+| AUD-09 · topic fidelity | **Fixed** — `subject`/`topic`/`subtopic` stored and displayed; Q14 restored to "Error recovery" | `questions.ts` |
+| AUD-10 · stale lock note | **Open** — proposal **DT-4** | — |
+| AUD-11 · "often" on 1 case | **Fixed** — a pattern is claimed only at ≥2 events; single events are described as single | prototype |
+| AUD-12 · asymmetric hedging | **Fixed** — every gap reads "probable gap" and cites its metric | prototype |
+| AUD-13 · Q7/Q9 ambiguity | **Q9 proposed** (DT-6); Q7 documented as a convention | proposal |
+| AUD-14/15 · time and count copy | **Fixed** — "~13–18 minutes", "one timed challenge" | prototype |
+
+**New behaviour that closes the honest-claims gap:** a strength or gap now needs ≥2 items *and* the dimension floor; a single item (D8) is reported as an observation with no claim; below 12 answered items all claims are withheld; consistency requires ≥2 hard-tier items (F-R2); the clock stops at option selection so the confidence prompt is not charged to response time (R6).
+
+**Still open and blocking a launch:** AUD-04 (key bias), AUD-05/06 (provenance and audit stamp), AUD-08 (count basis), AUD-10 (lock note) — all four are owner/Agent-04 decisions, not code.
