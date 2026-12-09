@@ -1,0 +1,16 @@
+{
+  "name": "prepforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PrepForge MVP backend (Stage 2 credential-free scaffold). Zero dependencies by design.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "seed:gen": "node db/scripts/gen-seed.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
