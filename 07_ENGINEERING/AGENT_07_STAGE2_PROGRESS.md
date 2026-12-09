@@ -4,6 +4,7 @@
 **Branch:** `arena/631aa889-prepforge` (from `6a790f1`)
 **Date:** 2026-12-08
 **Status:** Stage 2 scaffold **implemented and tested locally**. Nothing deployed. No credentials used.
+**Updated 2026-12-08 (Stage 2b):** the UX flow is now wired to the API — see `AGENT_07_STAGE2_CLIENT_NOTES.md`. Test count is now **92** (68 backend + 24 client), all passing.
 **Governed by:** `07_ENGINEERING/AGENT_07_BACKEND_IMPLEMENTATION_PLAN.md` (Stage 1, 721 lines), `PROJECT_CONSTITUTION.md`, `DECISIONS.md` (DEC-PENDING-2 resolved, DEC-004), `03_QUESTIONS/DIAGNOSTIC_FINAL_15_LOCKED.md`, `05_INTELLIGENCE/LEARNER_PROFILE_ENGINE_V1.md`.
 
 ---
@@ -25,16 +26,18 @@ The smallest safe backend from the Stage 1 plan now exists as a **runnable, zero
 | Access control | `db/migrations/0003_rls_policies.sql` | Deny-by-default RLS, `FORCE ROW LEVEL SECURITY`, least-privilege roles |
 | Retention | `db/migrations/0004_retention_indexes.sql` | Sweep indexes + `diagnostic_aggregates` stub (deny-all) |
 | Rollbacks | `db/migrations/000{1,3,4}_rollback.sql` | Dev-only reversals |
-| Tests | `tests/scoring.test.js` (42), `tests/api.test.js` (26) | **68 passing** via `npm test` |
+| Client (Stage 2b) | `src/web/app.html`, `src/web/app.js` | 3 screens wired to the API; no answer key, no client-side scoring |
+| Tests | `tests/scoring.test.js` (42), `tests/api.test.js` (26), `tests/client.test.js` (22), `tests/client.dom.test.js` (2) | **92 passing** via `npm test` |
 
 **Commands**
 
 ```bash
-npm test            # 68 assertions, no install, no database
-npm start           # http://0.0.0.0:3000  (in-memory store, resets on restart)
+npm test            # 92 assertions, no install, no database
+npm start           # http://0.0.0.0:3000  → API-backed 3-screen app
+                    # http://0.0.0.0:3000/prototype → untouched UX contract reference
 ```
 
-The server also serves `06_UX/prototype.html` at `/` as a UX reference; that page still computes its preview client-side and is **not** wired to the API.
+Since Stage 2b, `/` serves an API-backed client (`src/web/`) that renders server-scored profiles. `06_UX/prototype.html` is unchanged and remains the visual contract; the four additive UI decisions it introduces are listed for Agent 06 sign-off in `AGENT_07_STAGE2_CLIENT_NOTES.md` §4.
 
 ---
 
@@ -131,7 +134,9 @@ package.json
 src/lib/questions.js          src/lib/scoring.js         src/lib/ids.js
 src/db/memory-store.js        src/db/store.js
 src/services/diagnostic.js    src/server.js
+src/web/app.html              src/web/app.js
 tests/scoring.test.js         tests/api.test.js
+tests/client.test.js          tests/client.dom.test.js
 db/scripts/gen-seed.mjs
 db/migrations/0001_init_schema.sql        0001_rollback.sql
 db/migrations/0002_seed_locked15.sql
@@ -161,8 +166,9 @@ No step above requires a secret in this conversation, and no provider SDK is nee
 
 **Blocked-on-owner for real database work; not blocked for everything else.**
 
-The next self-contained step for Agent 07 is **`src/db/postgres-store.js` + a scratch-instance migration run** — it needs the instance from §6.1. To avoid idling, the recommended immediate next step *without* credentials is:
+The API-wiring step from the previous revision is **done** (Stage 2b). What remains splits cleanly:
 
-> **Wire the UX prototype to the live API** (`06_UX/prototype.html` → fetch `/api/diagnostic/*` instead of computing locally), so the 3-screen flow exercises server-side scoring end to end and the hidden-readiness rule is proven through the actual UI, not just through tests.
+1. **Agent 06 sign-off** on the four additive UI decisions (A-1 resume, A-2 developing band, A-3 loading/retry, A-4 server disclaimer) — `AGENT_07_STAGE2_CLIENT_NOTES.md` §4. Then one human browser pass (desktop + one mobile viewport).
+2. **Owner-gated backend completion:** provision PostgreSQL (D-01), run `db/migrations/0001–0004`, implement and verify `src/db/postgres-store.js`, then move rate limits to shared counters.
 
-If the owner prefers to hold the UX contract still, the alternative is a **Phase 11 readiness review**: hand `tests/scoring.test.js` P01–P15 outcomes to Agent 08 for red-team confirmation that every synthetic learner now lands in a defensible bucket.
+Neither step needs a secret in chat. Nothing in the current build requires a provider credential.

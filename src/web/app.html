@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PrepForge — Learning Diagnostic</title>
+<!--
+  API-backed version of the 3-screen contract in 06_UX/prototype.html.
+  Differences from the prototype, all deliberate (see
+  07_ENGINEERING/AGENT_07_STAGE2_CLIENT_NOTES.md):
+   - questions come from the server; no answer key ships to the browser
+   - scoring happens server-side; the page only renders the returned profile
+   - resume happens within the anon-cookie lifetime; retake starts a new session
+   - no numeric readiness/score is ever requested or displayed
+-->
+<style>
+  :root{
+    --bg:#0f1220; --card:#171b2e; --ink:#e8ebf5; --muted:#9aa3c0;
+    --line:#2a3050; --brand:#5b7cfa; --brand2:#7c5bfa; --ok:#36c98d;
+    --warn:#f5a623; --bad:#ff6b6b; --chip:#222844;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 18px 64px;min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center}
+  .hidden{display:none !important}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;margin-bottom:8px}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+  .tag{color:var(--muted);font-size:13px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 24px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  h1{font-size:30px;line-height:1.15;margin:.2em 0 .3em}
+  h2{font-size:22px;margin:.2em 0 .4em}
+  p{color:var(--muted)}
+  .pill{display:inline-block;background:var(--chip);border:1px solid var(--line);
+    color:var(--ink);font-size:13px;padding:5px 12px;border-radius:999px;margin:4px 6px 0 0}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;
+    font-size:16px;font-weight:700;padding:14px 22px;border-radius:12px;cursor:pointer;
+    width:100%;margin-top:18px;transition:transform .06s ease,filter .2s ease}
+  .cta:hover{filter:brightness(1.07)} .cta:active{transform:translateY(1px)}
+  .cta:disabled{opacity:.45;cursor:not-allowed}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .expect{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .expect div{flex:1;min-width:140px;background:var(--chip);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px}
+  .expect b{display:block;font-size:18px;color:var(--ink)}
+  .expect span{font-size:12.5px;color:var(--muted)}
+  .prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .bar{flex:1;height:8px;background:var(--chip);border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));
+    transition:width .35s ease}
+  .pcount{font-size:13px;color:var(--muted);white-space:nowrap}
+  .qstyle{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .qtext{font-size:19px;line-height:1.45;margin:6px 0 18px}
+  .opt{display:block;width:100%;text-align:left;background:var(--chip);border:1px solid var(--line);
+    color:var(--ink);padding:14px 16px;border-radius:12px;margin:10px 0;cursor:pointer;font-size:15.5px;
+    transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#3a4170}
+  .opt.sel{background:rgba(91,124,250,.18);border-color:var(--brand)}
+  .opt .k{display:inline-block;width:24px;font-weight:800;color:var(--brand)}
+  .conf{margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
+  .conf .lbl{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .crow{display:flex;gap:8px;flex-wrap:wrap}
+  .cbtn{flex:1;min-width:120px;background:var(--chip);border:1px solid var(--line);color:var(--ink);
+    padding:10px;border-radius:10px;cursor:pointer;font-size:14px}
+  .cbtn.sel{border-color:var(--brand2);background:rgba(124,91,250,.18)}
+  .meta{margin-top:14px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+  .notice{margin-top:14px;font-size:13.5px;color:var(--ink);background:rgba(255,107,107,.10);
+    border:1px solid rgba(255,107,107,.35);padding:10px 12px;border-radius:10px}
+  .notice .linkbtn{background:none;border:0;color:var(--brand);font:inherit;cursor:pointer;
+    text-decoration:underline;padding:0 0 0 6px}
+  .experimental{font-size:12px;color:var(--warn);background:rgba(245,166,35,.1);
+    border:1px solid rgba(245,166,35,.3);padding:6px 10px;border-radius:8px;margin-bottom:14px}
+  .sec{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .strength,.gap,.dev{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;
+    margin:8px 0;border:1px solid var(--line)}
+  .strength{background:rgba(54,201,141,.08)} .gap{background:rgba(245,166,35,.08)}
+  .dev{background:rgba(91,124,250,.08)}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+  .strength .dot{background:var(--ok)} .gap .dot{background:var(--warn)} .dev .dot{background:var(--brand)}
+  .tt{font-weight:700} .td{font-size:13.5px;color:var(--muted)}
+  .pr{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+  .pr b{color:var(--brand)} .pr span{color:var(--muted);font-size:13px}
+  .foot{margin-top:20px;font-size:12px;color:var(--muted);text-align:center}
+  .center{text-align:center;padding:40px 0;color:var(--muted)}
+  .spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);
+    border-top-color:var(--brand);animation:sp 1s linear infinite;margin:0 auto 12px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SCREEN 0: LOADING (API round-trip, keeps the patient honest) -->
+  <section id="screenLoading" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="card"><div class="center"><div class="spin"></div>Working…</div></div>
+  </section>
+
+  <!-- SCREEN 1: LANDING / INTRO -->
+  <section id="screen1">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="tag">Practice Made Personal</div>
+    <div class="card" style="margin-top:18px">
+      <h1>Let's understand where you stand.</h1>
+      <p>Not another quiz. A short <b style="color:var(--ink)">Learning Diagnostic</b> that figures out
+      what you need to practise — then gives you <i>that</i> practice.</p>
+      <div class="expect">
+        <div><b>15</b><span>carefully designed challenges</span></div>
+        <div><b>~8–15</b><span>minutes, at your pace</span></div>
+        <div><b>0</b><span>right/wrong pressure — it's a profile</span></div>
+      </div>
+      <p style="margin-top:16px;font-size:13.5px">You'll see a mix of concepts, applied problems, a few
+      timed questions, and a couple of quick confidence checks. There are no trick questions — just useful signal.</p>
+      <button class="cta" id="startBtn">Discover My Learning Profile →</button>
+      <div id="resumeWrap" class="hidden">
+        <button class="cta ghost" id="resumeBtn">Resume</button>
+      </div>
+      <div class="notice hidden" data-notice></div>
+      <div style="text-align:center;margin-top:10px">
+        <span class="pill">Mechanical focus</span><span class="pill">+ Aptitude &amp; Reasoning</span>
+        <span class="pill">Placement prep</span>
+      </div>
+    </div>
+    <div class="foot">Diagnostic scored on the server · locked 15-question set (diag-v1)</div>
+  </section>
+
+  <!-- SCREEN 2: DIAGNOSTIC QUESTION -->
+  <section id="screen2" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="prog">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="pcount" id="pcount">Question 1 of 15</div>
+    </div>
+    <div class="card">
+      <div class="qstyle" id="qstyle">Technical concept</div>
+      <div class="qtext" id="qtext">…</div>
+      <div id="opts"></div>
+      <div class="conf hidden" id="conf">
+        <div class="lbl">How confident are you in your answer?</div>
+        <div class="crow">
+          <button class="cbtn" data-c="high" type="button">Very confident</button>
+          <button class="cbtn" data-c="mid" type="button">Somewhat confident</button>
+          <button class="cbtn" data-c="low" type="button">Unsure</button>
+        </div>
+      </div>
+      <div class="meta"><span id="qtopic">Topic</span><span id="qtime">⏱ 0s</span></div>
+      <button class="cta" id="nextBtn" disabled>Next →</button>
+      <div class="notice hidden" data-notice></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: PERSONALIZED RESULT -->
+  <section id="screen3" class="hidden">
+    <div class="brand"><span class="logo">P</span> PrepForge</div>
+    <div class="tag">Your Learning Profile</div>
+    <div class="card" style="margin-top:14px">
+      <div class="experimental" id="disclaimer">Provisional. Based on one short diagnostic; more evidence needed.</div>
+      <div style="display:block">
+        <h2 style="margin:0">Your Learning Profile</h2>
+        <p style="margin:4px 0 0">Based on your responses across concepts, application, reasoning, speed and confidence. This is a <b>probable</b> snapshot from one short diagnostic — practice confirms it. (We don't show a single score yet — here's what matters.)</p>
+      </div>
+
+      <div class="sec">Strengths</div>
+      <div id="strengths"></div>
+
+      <div class="sec">Development areas</div>
+      <div id="gaps"></div>
+
+      <div id="developingWrap" class="hidden">
+        <div class="sec">Still developing</div>
+        <div id="developing"></div>
+      </div>
+
+      <div class="sec">Calibration note</div>
+      <div id="calib" class="td" style="background:var(--chip);border:1px solid var(--line);padding:12px 14px;border-radius:12px"></div>
+
+      <div class="sec">Recommended practice</div>
+      <div id="practice"></div>
+
+      <button class="cta" id="practiceBtn">Start My Practice →</button>
+      <div id="progression" class="foot" style="margin-top:10px"></div>
+      <button class="cta ghost" id="retakeBtn">Retake diagnostic</button>
+      <div class="notice hidden" data-notice></div>
+    </div>
+    <div class="foot">Scored on the server from objective metrics only. No single score is shown by design.</div>
+  </section>
+
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -38,6 +38,14 @@ import { sha256Hex } from "./lib/ids.js";
 
 const MAX_BODY_BYTES = 8 * 1024;
 
+/** Allowlisted static assets only — no directory traversal, no source maps. */
+const STATIC_ROUTES = Object.freeze({
+  "/": { file: "src/web/app.html", type: "text/html; charset=utf-8" },
+  "/index.html": { file: "src/web/app.html", type: "text/html; charset=utf-8" },
+  "/app.js": { file: "src/web/app.js", type: "text/javascript; charset=utf-8" },
+  "/prototype": { file: "06_UX/prototype.html", type: "text/html; charset=utf-8" },
+});
+
 export function createApp({ store = createStore(), rateLimits = {} } = {}) {
   const limitStart = rateLimits.start ?? createRateLimiter({ windowMs: 3600000, max: 20 });
   const limitWrite = rateLimits.write ?? createRateLimiter({ windowMs: 60000, max: 120 });
@@ -116,12 +124,14 @@ export function createApp({ store = createStore(), rateLimits = {} } = {}) {
     const path = url.pathname;
 
     try {
-      if (req.method === "GET" && (path === "/" || path === "/index.html")) {
+      // API-backed client (Stage 2). The UX contract reference stays available
+      // unchanged at /prototype for Agent 06 review.
+      if (req.method === "GET" && STATIC_ROUTES[path]) {
         const file = await readFile(
-          fileURLToPath(new URL("../06_UX/prototype.html", import.meta.url))
+          fileURLToPath(new URL(`../${STATIC_ROUTES[path].file}`, import.meta.url))
         );
         res.writeHead(200, {
-          "content-type": "text/html; charset=utf-8",
+          "content-type": STATIC_ROUTES[path].type,
           "cache-control": "no-store",
         });
         return res.end(file);

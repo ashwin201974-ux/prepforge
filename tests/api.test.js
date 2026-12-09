@@ -26,7 +26,11 @@ before(async () => {
   base = `http://127.0.0.1:${server.address().port}`;
 });
 
-after(() => new Promise((resolve) => server.close(resolve)));
+after(async () => {
+  server.closeIdleConnections?.();
+  server.closeAllConnections?.();
+  await new Promise((resolve) => server.close(resolve));
+});
 
 /** Minimal cookie-jar client. */
 function client() {
