@@ -1,0 +1,2082 @@
+[
+  {
+    "id": "P01",
+    "name": "Strong knowledge / low confidence",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P01",
+    "input": {
+      "answered": 15,
+      "correct": 13,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 13,
+      "accuracy": 0.8666666666666667,
+      "readiness": 90,
+      "calibration": "underconfidence_pattern",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 3,
+          "acc": 0.75
+        },
+        "D4": {
+          "n": 5,
+          "correct": 3,
+          "acc": 0.6
+        },
+        "D5": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.6666666666666666,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0.5,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 13,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "Strength of Materials",
+        "TOM · Gear trains",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Aptitude · Compound Interest",
+        "Fluid Mechanics",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [
+        "Engineering Mechanics",
+        "Thermodynamics"
+      ],
+      "practice": [
+        {
+          "area": "Harder / unfamiliar problems",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "You often doubted answers you actually got right. Trust your preparation — you know more than you think.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P02",
+    "name": "Weak knowledge / high confidence",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P02",
+    "input": {
+      "answered": 15,
+      "correct": 1,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 1,
+      "accuracy": 0.06666666666666667,
+      "readiness": null,
+      "calibration": "overconfidence_pattern",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 1,
+          "acc": 0.2
+        },
+        "D2": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        },
+        "D3": {
+          "n": 4,
+          "correct": 0,
+          "acc": 0
+        },
+        "D4": {
+          "n": 5,
+          "correct": 0,
+          "acc": 0
+        },
+        "D5": {
+          "n": 4,
+          "correct": 0,
+          "acc": 0
+        },
+        "D6": {
+          "n": 3,
+          "correct": 0,
+          "acc": 0
+        },
+        "D7": {
+          "n": 3,
+          "correct": 0,
+          "acc": 0
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.3333333333333333,
+        "Aptitude · Time & Work": 0,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 0,
+        "Reasoning · Syllogism": 0,
+        "TOM · Kinematic pairs": 0,
+        "Aptitude · Compound Interest": 0,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 0,
+        "Learning Strategy": 0
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 1,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "knowledge_gap"
+      ],
+      "strengths": [],
+      "probableGaps": [
+        {
+          "area": "Aptitude · Time & Work",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Reasoning · Syllogism",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Percentage",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Learning Strategy",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Thermodynamics",
+          "type": "knowledge_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Aptitude · Time & Work",
+          "mode": "practice"
+        },
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: some incorrect answers came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P03",
+    "name": "Strong knowledge / slow speed",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P03",
+    "input": {
+      "answered": 15,
+      "correct": 15,
+      "ratio": 2
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 15,
+      "accuracy": 1,
+      "readiness": 100,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D4": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D5": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D8": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 1,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 1,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 14,
+        "CAREFUL_HARD": 1,
+        "EFFICIENT": 0,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 4
+      },
+      "gaps": [
+        "speed_gap"
+      ],
+      "strengths": [
+        "Thermodynamics",
+        "Aptitude · Time & Work",
+        "Engineering Mechanics",
+        "Strength of Materials",
+        "TOM · Gear trains",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Aptitude · Compound Interest",
+        "Fluid Mechanics",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Pace / efficiency",
+          "type": "speed_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Pace / efficiency",
+          "mode": "timed"
+        }
+      ],
+      "calibrationNote": "Your confidence tracked your accuracy well — a healthy signal.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P04",
+    "name": "High aptitude / weak technical",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P04",
+    "input": {
+      "answered": 15,
+      "correct": 4,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 4,
+      "accuracy": 0.26666666666666666,
+      "readiness": null,
+      "calibration": "overconfidence_pattern",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 0,
+          "acc": 0
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 0,
+          "acc": 0
+        },
+        "D4": {
+          "n": 5,
+          "correct": 1,
+          "acc": 0.2
+        },
+        "D5": {
+          "n": 4,
+          "correct": 1,
+          "acc": 0.25
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 1,
+          "acc": 0.3333333333333333
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 0,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 0,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 0
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 4,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "knowledge_gap",
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "Reasoning · Syllogism",
+        "Aptitude · Compound Interest",
+        "Aptitude · Percentage"
+      ],
+      "probableGaps": [
+        {
+          "area": "Thermodynamics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Learning Strategy",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Thermodynamics",
+          "mode": "practice"
+        },
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: some incorrect answers came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P05",
+    "name": "Technically strong / poor reasoning",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P05",
+    "input": {
+      "answered": 15,
+      "correct": 11,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 11,
+      "accuracy": 0.7333333333333333,
+      "readiness": 73,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D2": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        },
+        "D3": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D4": {
+          "n": 5,
+          "correct": 1,
+          "acc": 0.2
+        },
+        "D5": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.6666666666666666,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0.5,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 0,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 11,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "Strength of Materials",
+        "TOM · Gear trains",
+        "TOM · Kinematic pairs",
+        "Aptitude · Compound Interest",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Reasoning · Syllogism",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [
+        "Engineering Mechanics",
+        "Thermodynamics"
+      ],
+      "practice": [
+        {
+          "area": "Reasoning · Syllogism",
+          "mode": "practice"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Your confidence tracked your accuracy well — a healthy signal.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P06",
+    "name": "Random guesser, honest",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P06",
+    "input": {
+      "answered": 15,
+      "correct": 4,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 4,
+      "accuracy": 0.26666666666666666,
+      "readiness": null,
+      "calibration": "underconfidence_pattern",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 2,
+          "acc": 0.4
+        },
+        "D2": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        },
+        "D3": {
+          "n": 4,
+          "correct": 0,
+          "acc": 0
+        },
+        "D4": {
+          "n": 5,
+          "correct": 0,
+          "acc": 0
+        },
+        "D5": {
+          "n": 4,
+          "correct": 0,
+          "acc": 0
+        },
+        "D6": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.3333333333333333,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 0,
+        "Reasoning · Syllogism": 0,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 0,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 0
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 4,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "knowledge_gap",
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "TOM · Kinematic pairs",
+        "Aptitude · Percentage"
+      ],
+      "probableGaps": [
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Reasoning · Syllogism",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Learning Strategy",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Thermodynamics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "You often doubted answers you actually got right. Trust your preparation — you know more than you think.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P07",
+    "name": "Highly inconsistent",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P07",
+    "input": {
+      "answered": 15,
+      "correct": 8,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 8,
+      "accuracy": 0.5333333333333333,
+      "readiness": 53,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 3,
+          "acc": 0.6
+        },
+        "D2": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        },
+        "D3": {
+          "n": 4,
+          "correct": 3,
+          "acc": 0.75
+        },
+        "D4": {
+          "n": 5,
+          "correct": 4,
+          "acc": 0.8
+        },
+        "D5": {
+          "n": 4,
+          "correct": 1,
+          "acc": 0.25
+        },
+        "D6": {
+          "n": 3,
+          "correct": 0,
+          "acc": 0
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1
+        },
+        "D9": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 1,
+        "Aptitude · Time & Work": 0,
+        "Engineering Mechanics": 1,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 0,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 0,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 0,
+        "Learning Strategy": 0
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 8,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [],
+      "strengths": [
+        "Thermodynamics",
+        "Engineering Mechanics",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Fluid Mechanics"
+      ],
+      "probableGaps": [
+        {
+          "area": "Aptitude · Time & Work",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Percentage",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Learning Strategy",
+          "type": "knowledge_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Aptitude · Time & Work",
+          "mode": "practice"
+        },
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Your confidence tracked your accuracy well — a healthy signal.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P08",
+    "name": "Overthinker",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P08",
+    "input": {
+      "answered": 15,
+      "correct": 13,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 13,
+      "accuracy": 0.8666666666666667,
+      "readiness": 87,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 3,
+          "acc": 0.75
+        },
+        "D4": {
+          "n": 5,
+          "correct": 3,
+          "acc": 0.6
+        },
+        "D5": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.6666666666666666,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0.5,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 6,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 7,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 4
+      },
+      "gaps": [
+        "speed_gap",
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "Strength of Materials",
+        "TOM · Gear trains",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Aptitude · Compound Interest",
+        "Fluid Mechanics",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Pace / efficiency",
+          "type": "speed_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [
+        "Engineering Mechanics",
+        "Thermodynamics"
+      ],
+      "practice": [
+        {
+          "area": "Pace / efficiency",
+          "mode": "timed"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: 1 incorrect answer came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P09",
+    "name": "Fast and careless",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P09",
+    "input": {
+      "answered": 15,
+      "correct": 9,
+      "ratio": 0.3
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 9,
+      "accuracy": 0.6,
+      "readiness": 60,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 4,
+          "acc": 0.8
+        },
+        "D2": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        },
+        "D3": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D4": {
+          "n": 5,
+          "correct": 0,
+          "acc": 0
+        },
+        "D5": {
+          "n": 4,
+          "correct": 3,
+          "acc": 0.75
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.6666666666666666,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0.5,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 0,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 9,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "TOM · Gear trains",
+        "TOM · Kinematic pairs",
+        "Aptitude · Compound Interest",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Reasoning · Syllogism",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [
+        "Engineering Mechanics",
+        "Thermodynamics"
+      ],
+      "practice": [
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        },
+        {
+          "area": "Reasoning · Syllogism",
+          "mode": "practice"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: 1 incorrect answer came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P10",
+    "name": "Application-gap extreme",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P10",
+    "input": {
+      "answered": 15,
+      "correct": 11,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 11,
+      "accuracy": 0.7333333333333333,
+      "readiness": 73,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 4,
+          "acc": 0.8
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 0,
+          "acc": 0
+        },
+        "D4": {
+          "n": 5,
+          "correct": 3,
+          "acc": 0.6
+        },
+        "D5": {
+          "n": 4,
+          "correct": 3,
+          "acc": 0.75
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 1,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 0,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 11,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "application_gap",
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Thermodynamics",
+        "Aptitude · Time & Work",
+        "Strength of Materials",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Aptitude · Compound Interest",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Applied problems",
+          "type": "application_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "TOM · Gear trains",
+          "mode": "practice"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: 1 incorrect answer came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P11",
+    "name": "Confidence spammer",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P11",
+    "input": {
+      "answered": 15,
+      "correct": 12,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 12,
+      "accuracy": 0.8,
+      "readiness": 80,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D4": {
+          "n": 5,
+          "correct": 4,
+          "acc": 0.8
+        },
+        "D5": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D6": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 1,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 0,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 12,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Thermodynamics",
+        "Aptitude · Time & Work",
+        "Strength of Materials",
+        "TOM · Gear trains",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Fluid Mechanics",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "mode": "practice"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: 1 incorrect answer came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P12",
+    "name": "Abandoner",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P12",
+    "input": {
+      "answered": 9,
+      "correct": 9,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": false,
+      "hasProfile": false,
+      "answered": 9,
+      "correct": 9,
+      "accuracy": 1,
+      "readiness": null,
+      "calibration": null,
+      "dimension": null,
+      "topicAccuracy": null,
+      "time": null,
+      "gaps": [],
+      "strengths": [],
+      "probableGaps": [],
+      "developing": [],
+      "practice": [],
+      "calibrationNote": null,
+      "disclaimer": null
+    }
+  },
+  {
+    "id": "P13",
+    "name": "Borderline learner",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P13",
+    "input": {
+      "answered": 15,
+      "correct": 7,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 7,
+      "accuracy": 0.4666666666666667,
+      "readiness": 47,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 3,
+          "acc": 0.6
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D4": {
+          "n": 5,
+          "correct": 1,
+          "acc": 0.2
+        },
+        "D5": {
+          "n": 4,
+          "correct": 1,
+          "acc": 0.25
+        },
+        "D6": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.6666666666666666,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0.5,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 0,
+        "Aptitude · Compound Interest": 0,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 0
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 7,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "TOM · Gear trains",
+        "Reasoning · Syllogism",
+        "Aptitude · Percentage"
+      ],
+      "probableGaps": [
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Learning Strategy",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [
+        "Engineering Mechanics",
+        "Thermodynamics"
+      ],
+      "practice": [
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "mode": "practice"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "You doubted 1 answer you actually got right. Trust your preparation — you know more than you think.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P14",
+    "name": "Reading-comprehension struggler",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P14",
+    "input": {
+      "answered": 15,
+      "correct": 10,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 10,
+      "accuracy": 0.6666666666666666,
+      "readiness": 67,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 2,
+          "acc": 0.4
+        },
+        "D2": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        },
+        "D3": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D4": {
+          "n": 5,
+          "correct": 2,
+          "acc": 0.4
+        },
+        "D5": {
+          "n": 4,
+          "correct": 4,
+          "acc": 1
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0.3333333333333333,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 1,
+        "Strength of Materials": 0.5,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 0,
+        "TOM · Kinematic pairs": 0,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 10,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "knowledge_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "Engineering Mechanics",
+        "TOM · Gear trains",
+        "Aptitude · Compound Interest",
+        "Fluid Mechanics",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Reasoning · Syllogism",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Thermodynamics",
+          "type": "knowledge_gap"
+        }
+      ],
+      "developing": [
+        "Strength of Materials"
+      ],
+      "practice": [
+        {
+          "area": "Reasoning · Syllogism",
+          "mode": "practice"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "mode": "practice"
+        },
+        {
+          "area": "Thermodynamics",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Your confidence tracked your accuracy well — a healthy signal.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P15",
+    "name": "Always-unsure adversarial user",
+    "source": "SYNTHETIC_LEARNERS_V1 §3 P15",
+    "input": {
+      "answered": 15,
+      "correct": 4,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 4,
+      "accuracy": 0.26666666666666666,
+      "readiness": null,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 1,
+          "acc": 0.2
+        },
+        "D2": {
+          "n": 2,
+          "correct": 1,
+          "acc": 0.5
+        },
+        "D3": {
+          "n": 4,
+          "correct": 1,
+          "acc": 0.25
+        },
+        "D4": {
+          "n": 5,
+          "correct": 0,
+          "acc": 0
+        },
+        "D5": {
+          "n": 4,
+          "correct": 1,
+          "acc": 0.25
+        },
+        "D6": {
+          "n": 3,
+          "correct": 3,
+          "acc": 1
+        },
+        "D7": {
+          "n": 3,
+          "correct": 1,
+          "acc": 0.3333333333333333
+        },
+        "D8": {
+          "n": 1,
+          "correct": 0,
+          "acc": 0
+        },
+        "D9": {
+          "n": 2,
+          "correct": 0,
+          "acc": 0
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 0,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 0,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 0,
+        "TOM · Kinematic pairs": 0,
+        "Aptitude · Compound Interest": 1,
+        "Fluid Mechanics": 0,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 0
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 4,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "knowledge_gap",
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Aptitude · Time & Work",
+        "TOM · Gear trains",
+        "Aptitude · Compound Interest",
+        "Aptitude · Percentage"
+      ],
+      "probableGaps": [
+        {
+          "area": "Thermodynamics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Strength of Materials",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Reasoning · Syllogism",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "TOM · Kinematic pairs",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Fluid Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Learning Strategy",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Thermodynamics",
+          "mode": "practice"
+        },
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Strength of Materials",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "You doubted 1 answer you actually got right. Trust your preparation — you know more than you think.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  },
+  {
+    "id": "P11-mid",
+    "name": "Confidence middle-of-the-road (D-11 probe)",
+    "source": "AGENT_07 Stage 2 §D-11",
+    "input": {
+      "answered": 15,
+      "correct": 12,
+      "ratio": 1
+    },
+    "outcome": {
+      "complete": true,
+      "hasProfile": true,
+      "answered": 15,
+      "correct": 12,
+      "accuracy": 0.8,
+      "readiness": 80,
+      "calibration": "mixed/insufficient",
+      "dimension": {
+        "D1": {
+          "n": 5,
+          "correct": 5,
+          "acc": 1
+        },
+        "D2": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        },
+        "D3": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D4": {
+          "n": 5,
+          "correct": 4,
+          "acc": 0.8
+        },
+        "D5": {
+          "n": 4,
+          "correct": 2,
+          "acc": 0.5
+        },
+        "D6": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D7": {
+          "n": 3,
+          "correct": 2,
+          "acc": 0.6666666666666666
+        },
+        "D8": {
+          "n": 1,
+          "correct": 1,
+          "acc": 1
+        },
+        "D9": {
+          "n": 2,
+          "correct": 2,
+          "acc": 1
+        }
+      },
+      "topicAccuracy": {
+        "Thermodynamics": 1,
+        "Aptitude · Time & Work": 1,
+        "Engineering Mechanics": 0,
+        "Strength of Materials": 1,
+        "TOM · Gear trains": 1,
+        "Reasoning · Syllogism": 1,
+        "TOM · Kinematic pairs": 1,
+        "Aptitude · Compound Interest": 0,
+        "Fluid Mechanics": 1,
+        "Aptitude · Percentage": 1,
+        "Learning Strategy": 1
+      },
+      "time": {
+        "SPEED_GAP": 0,
+        "CAREFUL_HARD": 0,
+        "EFFICIENT": 12,
+        "NORMAL": 0,
+        "SLOW_WRONG": 0,
+        "slow_easy": 0
+      },
+      "gaps": [
+        "consistency_gap"
+      ],
+      "strengths": [
+        "Thermodynamics",
+        "Aptitude · Time & Work",
+        "Strength of Materials",
+        "TOM · Gear trains",
+        "Reasoning · Syllogism",
+        "TOM · Kinematic pairs",
+        "Fluid Mechanics",
+        "Aptitude · Percentage",
+        "Learning Strategy"
+      ],
+      "probableGaps": [
+        {
+          "area": "Engineering Mechanics",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "type": "knowledge_gap"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "type": "consistency_gap"
+        }
+      ],
+      "developing": [],
+      "practice": [
+        {
+          "area": "Engineering Mechanics",
+          "mode": "practice"
+        },
+        {
+          "area": "Aptitude · Compound Interest",
+          "mode": "practice"
+        },
+        {
+          "area": "Harder / unfamiliar problems",
+          "mode": "practice"
+        }
+      ],
+      "calibrationNote": "Heads-up: 1 incorrect answer came with confidence. Slowing down to verify each step usually helps.",
+      "disclaimer": "Provisional. Based on one short diagnostic; more evidence needed."
+    }
+  }
+]

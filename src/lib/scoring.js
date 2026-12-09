@@ -438,12 +438,12 @@ export function buildProfile({ aggregations, calibration, gaps }) {
   let calibrationNote;
   if (calibration.flag === "overconfidence_pattern") {
     calibrationNote =
-      "Heads-up: some incorrect answers came with high confidence. Slowing down to verify each step usually helps.";
+      "Heads-up: some incorrect answers came with confidence. Slowing down to verify each step usually helps.";
   } else if (calibration.flag === "underconfidence_pattern") {
     calibrationNote =
       "You often doubted answers you actually got right. Trust your preparation — you know more than you think.";
   } else if (calibration.overconfWrong >= 1) {
-    calibrationNote = `Heads-up: ${calibration.overconfWrong} incorrect answer${calibration.overconfWrong === 1 ? " came" : "s came"} with high confidence. Slowing down to verify each step usually helps.`;
+    calibrationNote = `Heads-up: ${calibration.overconfWrong} incorrect answer${calibration.overconfWrong === 1 ? " came" : "s came"} with confidence. Slowing down to verify each step usually helps.`;
   } else if (calibration.underconfCorrect >= 1) {
     calibrationNote = `You doubted ${calibration.underconfCorrect} answer${calibration.underconfCorrect === 1 ? "" : "s"} you actually got right. Trust your preparation — you know more than you think.`;
   } else {
@@ -474,26 +474,8 @@ export function buildProfile({ aggregations, calibration, gaps }) {
 
   return {
     disclaimer: DISCLAIMER,
-    strengths:
-      strengths.length > 0
-        ? strengths
-        : [
-            {
-              area: "Foundations",
-              evidence: "No clear strength yet from this short set — practise fundamentals and retake.",
-            },
-          ],
-    probable_gaps:
-      probableGaps.length > 0
-        ? probableGaps
-        : [
-            {
-              type: "none",
-              area: "No major gaps flagged",
-              why: "Keep a light, mixed practice to stay sharp.",
-              priority: "low",
-            },
-          ],
+    strengths,
+    probable_gaps: probableGaps,
     developing,
     calibration_note: calibrationNote,
     recommended_practice: recommendedPractice,

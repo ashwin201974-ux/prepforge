@@ -4,7 +4,8 @@
 **Branch:** `arena/631aa889-prepforge` (from `6a790f1`)
 **Date:** 2026-12-08
 **Status:** Stage 2 scaffold **implemented and tested locally**. Nothing deployed. No credentials used.
-**Updated 2026-12-08 (Stage 2b):** the UX flow is now wired to the API — see `AGENT_07_STAGE2_CLIENT_NOTES.md`. Test count is now **92** (68 backend + 24 client), all passing.
+**Updated 2026-12-08 (Stage 2b):** the UX flow is now wired to the API — see `AGENT_07_STAGE2_CLIENT_NOTES.md`.
+**Updated 2026-12-08 (Stage 2c):** all 15 synthetic learners are now executable fixtures and are validated against the engine — see `AGENT_07_SCORING_VALIDATION_PACKET.md`. Test count is **124**, all passing.
 **Governed by:** `07_ENGINEERING/AGENT_07_BACKEND_IMPLEMENTATION_PLAN.md` (Stage 1, 721 lines), `PROJECT_CONSTITUTION.md`, `DECISIONS.md` (DEC-PENDING-2 resolved, DEC-004), `03_QUESTIONS/DIAGNOSTIC_FINAL_15_LOCKED.md`, `05_INTELLIGENCE/LEARNER_PROFILE_ENGINE_V1.md`.
 
 ---
@@ -27,12 +28,15 @@ The smallest safe backend from the Stage 1 plan now exists as a **runnable, zero
 | Retention | `db/migrations/0004_retention_indexes.sql` | Sweep indexes + `diagnostic_aggregates` stub (deny-all) |
 | Rollbacks | `db/migrations/000{1,3,4}_rollback.sql` | Dev-only reversals |
 | Client (Stage 2b) | `src/web/app.html`, `src/web/app.js` | 3 screens wired to the API; no answer key, no client-side scoring |
-| Tests | `tests/scoring.test.js` (42), `tests/api.test.js` (26), `tests/client.test.js` (22), `tests/client.dom.test.js` (2) | **92 passing** via `npm test` |
+| Learner fixtures (Stage 2c) | `tests/fixtures/synthetic-learners.js`, `scripts/validate-learners.mjs` | P01–P15 + a D-11 probe, executable and re-runnable |
+| Validation evidence | `07_ENGINEERING/validation/scoring-validation.json` | Published outcomes; drift-guarded by test V-07 |
+| Tests | `tests/scoring.test.js` (42), `tests/api.test.js` (26), `tests/client.test.js` (22), `tests/client.dom.test.js` (2), `tests/validation.test.js` (32) | **124 passing** via `npm test` |
 
 **Commands**
 
 ```bash
-npm test            # 92 assertions, no install, no database
+npm test            # 124 assertions, no install, no database
+npm run validate:learners   # re-run Agent 08's P01–P15 through the engine
 npm start           # http://0.0.0.0:3000  → API-backed 3-screen app
                     # http://0.0.0.0:3000/prototype → untouched UX contract reference
 ```
@@ -136,7 +140,10 @@ src/db/memory-store.js        src/db/store.js
 src/services/diagnostic.js    src/server.js
 src/web/app.html              src/web/app.js
 tests/scoring.test.js         tests/api.test.js
-tests/client.test.js          tests/client.dom.test.js
+tests/client.test.js          tests/client.dom.test.js      tests/validation.test.js
+tests/fixtures/synthetic-learners.js         scripts/validate-learners.mjs
+07_ENGINEERING/validation/scoring-validation.json
+07_ENGINEERING/AGENT_07_SCORING_VALIDATION_PACKET.md
 db/scripts/gen-seed.mjs
 db/migrations/0001_init_schema.sql        0001_rollback.sql
 db/migrations/0002_seed_locked15.sql
@@ -166,9 +173,10 @@ No step above requires a secret in this conversation, and no provider SDK is nee
 
 **Blocked-on-owner for real database work; not blocked for everything else.**
 
-The API-wiring step from the previous revision is **done** (Stage 2b). What remains splits cleanly:
+Stages 2b (API wiring) and 2c (learner validation) are **done**. Three tracks remain:
 
-1. **Agent 06 sign-off** on the four additive UI decisions (A-1 resume, A-2 developing band, A-3 loading/retry, A-4 server disclaimer) — `AGENT_07_STAGE2_CLIENT_NOTES.md` §4. Then one human browser pass (desktop + one mobile viewport).
-2. **Owner-gated backend completion:** provision PostgreSQL (D-01), run `db/migrations/0001–0004`, implement and verify `src/db/postgres-store.js`, then move rate limits to shared counters.
+1. **Agent 08 + Agent 05 + owners:** answer the six questions and the four findings in `AGENT_07_SCORING_VALIDATION_PACKET.md` §6/§4 — especially D-11 (mid = confident?), D-13 (mute interpretive copy when the gate fails), F-2 (consistency gap on one item) and F-3 (single-item strengths). Each is a small conditional plus a fixture re-run.
+2. **Agent 06 sign-off** on the four additive UI decisions (A-1 resume, A-2 developing band, A-3 loading/retry, A-4 server disclaimer) — `AGENT_07_STAGE2_CLIENT_NOTES.md` §4 — then one human browser pass.
+3. **Owner-gated backend completion:** provision PostgreSQL (D-01), run `db/migrations/0001–0004`, implement and verify `src/db/postgres-store.js`, then move rate limits to shared counters.
 
-Neither step needs a secret in chat. Nothing in the current build requires a provider credential.
+No step needs a secret in chat, and nothing in the current build requires a provider credential.
