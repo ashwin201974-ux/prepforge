@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-11T03:57:16Z",
+  "generated_at": "2026-12-12T03:49:05Z",
   "markdown_files": 28,
   "code_config_files": 10,
   "approx_markdown_lines": 4365,
   "candidate_questions": "405",
   "locked_questions": "15",
   "synthetic_learners": "15",
-  "latest_commit": "a24f8ec",
-  "latest_commit_message": "chore: repo pulse 2026-12-10",
-  "latest_commit_time": "2026-12-10T03:59:06Z"
+  "latest_commit": "de38fd0",
+  "latest_commit_message": "chore: repo pulse 2026-12-11",
+  "latest_commit_time": "2026-12-11T03:57:16Z"
 }
